@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talat Yalıtım | Profesyonel Isı, Su ve Ses Yalıtım Çözümleri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome İkonlar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0F172A',     // Koyu Kurumsal Lacivert
+                            slate: '#1E293B',    // Antrasit/Slate
+                            amber: '#F59E0B',    // Dinamik Kehribar/Turuncu
+                            orange: '#EA580C',   // Vurgu Turuncusu
+                            light: '#F8FAFC',    // Temiz Açık Gri Arka Plan
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özel Kaydırma Çubuğu ve Geçiş Efektleri */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .hero-slide {
+            transition: opacity 0.8s ease-in-out, transform 1.2s ease-out;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+        .hero-slide.inactive {
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .hero-slide.active .slide-bg {
+            transform: scale(1.05);
+        }
+        .slide-bg {
+            transition: transform 8s ease-out;
+        }
+
+        /* Modal Animasyonu */
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .modal-panel {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        /* Yüzen WhatsApp Nabız Efekti */
+        @keyframes whatsappPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        .whatsapp-pulse {
+            animation: whatsappPulse 2.2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-slate-800 font-sans antialiased selection:bg-brand-orange selection:text-white">
+
+    <!-- Üst Bilgi Şeridi (Top Bar - Masaüstü) -->
+    <div class="hidden lg:block bg-brand-navy text-slate-300 text-xs py-2.5 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-brand-amber"></i>
+                    Sanayi Mah. Yalıtım Bulvarı No: 42, Seyhan / Adana
+                </span>
+                <div class="flex items-center space-x-6">
+                <span class="flex items-center gap-2">
+                
+                    <i>Yanıltımıyoruz , Yalıtıyoruz</i>
+                </span>
+                
+            </div>
+            <div class="flex items-center space-x-5">
+                <a href="tel:+905403511066" class="hover:text-white transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-brand-amber"></i>
+                    +90 (540) 351 10 66
+                </a>
+                <span class="text-slate-600">|</span>
+                <a href="mailto:info@talatyalitim.com.tr" class="hover:text-white transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-envelope text-brand-amber"></i>
+                    qazi.bektas@gmail.com
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SABİT NAVBAR (STICKY HEADER) -->
+    <header id="navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- SOL: KURUMSAL LOGO ALANI -->
+                <a href="#anasayfa" onclick="showHomeView(event, 'anasayfa')" class="flex items-center gap-3 group focus:outline-none" id="brand-logo-container">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-navy to-brand-slate flex items-center justify-center shadow-md group-hover:shadow-lg transition-all border border-slate-700/30 relative overflow-hidden">
+                        <img src="img/logo.png" alt="Talat Yalıtım Logo" class="w-7 h-7 object-contain">
+                            <path d="M20 5L34 15V31C34 32.6569 32.6569 34 31 34H9C7.34315 34 6 32.6569 6 31V15L20 5Z" stroke="#F8FAFC" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M12 21L20 15L28 21" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 27L20 21L28 27" stroke="#EA580C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="20" cy="29.5" r="2" fill="#F59E0B"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-xl tracking-tight text-brand-navy leading-none">
+                            TALAT <span class="text-brand-orange">YALITIM</span>
+                        </span>
+                        <span class="text-[11px] font-medium tracking-widest text-slate-500 uppercase mt-1">
+                            İzolasyon & Yapı Sistemleri
+                        </span>
+                    </div>
+                </a>
+
+                <!-- ORTA: MASAÜSTÜ MENÜ LİNKLERİ -->
+                <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2">
+                    <a href="#anasayfa" onclick="showHomeView(event, 'anasayfa')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-brand-orange bg-orange-50/70 transition-colors">Ana Sayfa</a>
+                    <a href="#hakkimizda" onclick="showHomeView(event, 'hakkimizda')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-orange hover:bg-slate-50 transition-colors">Hakkımızda</a>
+                    <a href="#urunlerimiz" onclick="showHomeView(event, 'urunlerimiz')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-orange hover:bg-slate-50 transition-colors">Ürünlerimiz</a>
+                    <a href="#hizmetlerimiz" onclick="showHomeView(event, 'hizmetlerimiz')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-orange hover:bg-slate-50 transition-colors">Hizmetlerimiz</a>
+                    <a href="#uygulamalarimiz" onclick="showApplicationsView(event)" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-orange hover:bg-slate-50 transition-colors">Uygulamalarımız</a>
+                    <a href="#referanslar" onclick="showHomeView(event, 'referanslar')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-orange hover:bg-slate-50 transition-colors">Referanslar</a>
+                    <a href="#iletisim" onclick="showHomeView(event, 'iletisim')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-orange hover:bg-slate-50 transition-colors">İletişim</a>
+                </nav>
+
+                <!-- SAĞ: WHATSAPP DESTEK BUTONU & MOBİL MENÜ TETİKLEYİCİ -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20yal%C4%B1t%C4%B1m%20%C3%BCr%C3%BCnleri%20ve%20uygulama%20hizmetleriniz%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp Destek</span>
+                    </a>
+
+                    <!-- Mobil Menü Butonu -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Menüyü Aç" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-orange transition-colors">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>  
+            </div>
+        </div>
+
+        <!-- MOBİL AÇILIR MENÜ -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-xl">
+            <div class="px-4 pt-3 pb-6 space-y-1.5">
+                <a href="#anasayfa" onclick="showHomeView(event, 'anasayfa')" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-brand-orange bg-orange-50">Ana Sayfa</a>
+                <a href="#hakkimizda" onclick="showHomeView(event, 'hakkimizda')" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-orange">Hakkımızda</a>
+                <a href="#urunlerimiz" onclick="showHomeView(event, 'urunlerimiz')" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-orange">Ürünlerimiz</a>
+                <a href="#hizmetlerimiz" onclick="showHomeView(event, 'hizmetlerimiz')" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-orange">Hizmetlerimiz</a>
+                <a href="#uygulamalarimiz" onclick="showApplicationsView(event)" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-orange">Uygulamalarımız</a>
+                <a href="#referanslar" onclick="showHomeView(event, 'referanslar')" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-orange">Referanslar</a>
+                <a href="#iletisim" onclick="showHomeView(event, 'iletisim')" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-orange">İletişim</a>
+                
+                <div class="pt-3 border-t border-slate-100">
+                    <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20bilgi%20almak%20istiyorum." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white font-semibold py-3.5 rounded-xl shadow-md">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>WhatsApp Destek Hattı</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ANA SAYFA İÇERİĞİ BAŞLANGICI -->
+    <div id="main-home-view">
+
+        <!-- 1. HAREKETLİ HERO SLIDER (BANNER) -->
+        <section id="anasayfa" class="relative w-full h-[580px] sm:h-[640px] lg:h-[700px] overflow-hidden bg-brand-navy select-none">
+            
+            <!-- SLIDE 1: ISI YALITIMI & MANTOLAMA -->
+            <div class="hero-slide active absolute inset-0 w-full h-full" data-slide="0">
+                <div class="slide-bg absolute inset-0 bg-cover bg-center" 
+                     style="background-image: url('img/banner/banner.jpeg');">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/80 to-brand-navy/40"></div>
+                
+                <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+                    <div class="max-w-2xl text-white space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-amber/20 border border-brand-amber/40 text-brand-amber text-xs sm:text-sm font-semibold tracking-wide">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                            <span>%50'YE VARAN ENERJİ TASARRUFU</span>
+                        </div>
+                        <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                            Yapılarınıza Değer Katan <span class="text-brand-amber">Profesyonel Isı Yalıtımı</span>
+                        </h1>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+                            Yüksek yoğunluklu taşyünü, EPS ve XPS mantolama sistemleriyle binalarınızı dört mevsim koruma altına alıyor, enerji maliyetlerinizi minimuma indiriyoruz.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20Is%C4%B1%20Yal%C4%B1t%C4%B1m%C4%B1%20ve%20Mantolama%20%C3%A7%C3%B6z%C3%BCmleri%20i%C3%A7in%20fiyat%20teklifi%20almak%20istiyorum." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2.5 bg-brand-orange hover:bg-orange-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-orange-600/30 transition-all transform hover:-translate-y-0.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Ücretsiz Keşif & Teklif Al</span>
+                            </a>
+                            <a href="#urunlerimiz" 
+                               class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/25 font-semibold px-6 py-3.5 rounded-xl transition-all">
+                                <span>Ürünleri İncele</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: SU YALITIMI & İZOLASYON -->
+            <div class="hero-slide inactive absolute inset-0 w-full h-full" data-slide="1">
+                <div class="slide-bg absolute inset-0 bg-cover bg-center" 
+                     style="background-image: url('img/banner/banner1.jpeg');">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/80 to-brand-navy/40"></div>
+                
+                <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+                    <div class="max-w-2xl text-white space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-semibold tracking-wide">
+                            <i class="fa-solid fa-droplet-slash"></i>
+                            <span>TEMELDEN ÇATIYA %100 SU GEÇİRİMSİZLİK</span>
+                        </div>
+                        <h2 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                            Kesin ve Kalıcı <span class="text-brand-amber">Su Yalıtım Sistemleri</span>
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+                            Bitümlü membran, poliüretan likit kaplama ve kristalize su yalıtım çözümleriyle yapılarınızı nem, rutubet ve korozyona karşı ömür boyu güvenceye alın.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20Su%20Yal%C4%B1t%C4%B1m%C4%B1%20%C3%BCr%C3%BCn%20ve%20uygulamalar%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2.5 bg-brand-orange hover:bg-orange-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-orange-600/30 transition-all transform hover:-translate-y-0.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>WhatsApp'tan Danışın</span>
+                            </a>
+                            <a href="#hizmetlerimiz" 
+                               class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/25 font-semibold px-6 py-3.5 rounded-xl transition-all">
+                                <span>Hizmetlerimizi Görün</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: SES YALITIMI & AKUSTİK ÇÖZÜMLER -->
+            <div class="hero-slide inactive absolute inset-0 w-full h-full" data-slide="2">
+                <div class="slide-bg absolute inset-0 bg-cover bg-center" 
+                     style="background-image: url('img/banner/banner2.jpg');">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/80 to-brand-navy/40"></div>
+                
+                <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+                    <div class="max-w-2xl text-white space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-semibold tracking-wide">
+                            <i class="fa-solid fa-volume-xmark"></i>
+                            <span>KONFORLU VE SESSİZ YAŞAM ALANLARI</span>
+                        </div>
+                        <h2 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                            Yüksek Performanslı <span class="text-brand-amber">Akustik & Ses Yalıtımı</span>
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+                            Konut, ofis, stüdyo ve endüstriyel tesisler için gürültü kontrolü sağlayan yüksek yoğunluklu akustik süngerler, ses bariyerleri ve şap altı şilteler.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20Ses%20Yal%C4%B1t%C4%B1m%C4%B1%20%C3%A7%C3%B6z%C3%BCmleri%20hakk%C4%B1nda%20detayl%C4%B1%20bilgi%20almak%20istiyorum." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2.5 bg-brand-orange hover:bg-orange-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-orange-600/30 transition-all transform hover:-translate-y-0.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Hemen Bilgi Alın</span>
+                            </a>
+                            <a href="#urunlerimiz" 
+                               class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/25 font-semibold px-6 py-3.5 rounded-xl transition-all">
+                                <span>Kataloğu İncele</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDER SOL / SAĞ OK BUTONLARI -->
+            <button id="prev-slide" aria-label="Önceki Slayt" class="hidden sm:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/10 hover:bg-brand-orange text-white backdrop-blur-md border border-white/20 items-center justify-center transition-all">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button id="next-slide" aria-label="Sonraki Slayt" class="hidden sm:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/10 hover:bg-brand-orange text-white backdrop-blur-md border border-white/20 items-center justify-center transition-all">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <!-- SLIDER ALT NOKTA GÖSTERGELERİ -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+                <button class="slide-dot w-8 h-2.5 rounded-full bg-brand-amber transition-all" data-target="0" aria-label="Slayt 1"></button>
+                <button class="slide-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/75 transition-all" data-target="1" aria-label="Slayt 2"></button>
+                <button class="slide-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/75 transition-all" data-target="2" aria-label="Slayt 3"></button>
+            </div>
+        </section>
+
+        <!-- HIZLI GÜVEN BARI (TRUST BADGES) -->
+        <section class="relative z-20 -mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-lg shadow-slate-200/70 border border-slate-100 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center shrink-0 text-2xl">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-brand-navy text-base">TSE & ISO Standartları</h3>
+                        <p class="text-slate-500 text-sm mt-0.5">Birinci sınıf sertifikalı yalıtım malzemeleri tedariki.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg shadow-slate-200/70 border border-slate-100 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center shrink-0 text-2xl">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-brand-navy text-base">Uzman Uygulama Ekibi</h3>
+                        <p class="text-slate-500 text-sm mt-0.5">Mühendislik normlarına uygun anahtar teslim işçilik.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg shadow-slate-200/70 border border-slate-100 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-2xl">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-brand-navy text-base">Ücretsiz Teknik Keşif</h3>
+                        <p class="text-slate-500 text-sm mt-0.5">Projenize özel metraj çıkarma ve danışmanlık hizmeti.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. HAKKIMIZDA BÖLÜMÜ -->
+        <section id="hakkimizda" class="py-20 lg:py-28 bg-brand-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- SOL: GÖRSEL KOLAJ & TECRÜBE ROZETİ -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                            <img src="img/uygulamalar/Cati_Detaylari_Giderler/27.jpeg" 
+                                 onerror="this.src='https://placehold.co/800x600/0F172A/F59E0B?text=Talat+Yalitim+Uygulama'"
+                                 alt="Talat Yalıtım Profesyonel Ekip" 
+                                 class="w-full h-[420px] sm:h-[480px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- Yüzen Tecrübe Kartı -->
+                        <div class="animate-float absolute -bottom-6 right-4 sm:right-8 bg-brand-navy text-white p-6 rounded-2xl shadow-xl border border-slate-700 max-w-[230px]">
+                            <div class="flex items-center gap-3">
+                                <span class="font-heading text-4xl font-extrabold text-brand-amber">30+</span>
+                                <span class="text-sm font-semibold leading-snug text-slate-200">Yıllık Sektörel Tecrübe</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">Binlerce metrekare garantili izolasyon uygulaması.</p>
+                        </div>
+                    </div>
+
+                    <!-- SAĞ: KURUMSAL METİN & İSTATİSTİKLER -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-brand-orange text-xs font-bold uppercase tracking-wider">
+                            <span>Kurumsal</span>   
+                        </div>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy leading-tight">
+                            Yapıların Geleceğini Güvence Altına Alan <span class="text-brand-orange">Güvenilir Çözüm Ortağınız</span>
+                        </h2>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            <strong>Talat Yalıtım</strong> olarak, kuruluşumuzdan bu yana ısı, su, ses ve yangın yalıtımı alanlarında hem malzeme tedariki hem de profesyonel uygulama hizmetleri sunuyoruz. Modern yapı teknolojilerini yakından takip ederek konutlardan sanayi tesislerine kadar her ölçekteki projeye kalıcı çözümler üretiyoruz.
+                        </p>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            Amacımız yalnızca bugünün konforunu sağlamak değil; enerji verimliliği yüksek, doğaya saygılı ve uzun ömürlü yapılar inşa edilmesine katkıda bulunmaktır.
+                        </p>
+
+                        <!-- Özellik Listesi -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div class="flex items-center gap-2.5 text-slate-700 font-medium text-sm">
+                                <i class="fa-solid fa-circle-check text-brand-orange text-base"></i>
+                                <span>Garantili Malzeme & İşçilik</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-slate-700 font-medium text-sm">
+                                <i class="fa-solid fa-circle-check text-brand-orange text-base"></i>
+                                <span>Zamanında Proje Teslimi</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-slate-700 font-medium text-sm">
+                                <i class="fa-solid fa-circle-check text-brand-orange text-base"></i>
+                                <span>Toptan & Perakende Tedarik</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-slate-700 font-medium text-sm">
+                                <i class="fa-solid fa-circle-check text-brand-orange text-base"></i>
+                                <span>Mühendislik & Teknik Destek</span>
+                            </div>
+                        </div>
+
+                        <!-- İstatistik Kartları -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200">
+                            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-center">
+                                <div class="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy">500+</div>
+                                <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Tamamlanan Proje</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-center">
+                                <div class="font-heading text-2xl sm:text-3xl font-extrabold text-brand-orange">%100</div>
+                                <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Müşteri Memnuniyeti</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-center">
+                                <div class="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy">40+</div>
+                                <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Ürün Çeşidi</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ÜRÜNLERİMİZ BÖLÜMÜ (SEPETSİZ, İNCELE MODALLI & WHATSAPP YÖNLENDİRMELİ) -->
+        <section id="urunlerimiz" class="py-20 lg:py-28 bg-white border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Bölüm Başlığı -->
+                <div class="text-center max-w-3xl mx-auto space-y-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-brand-orange text-xs font-bold uppercase tracking-wider">
+                        Ürün Kataloğumuz
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                        Yüksek Performanslı Yalıtım Ürünleri
+                    </h2>
+                    <p class="text-slate-600 text-base">
+                        İhtiyacınız olan yalıtım malzemelerinin teknik detaylarını inceleyebilir, tek tıkla WhatsApp üzerinden stok ve fiyat teklifi alabilirsiniz.
+                    </p>
+                </div>
+
+                <!-- Kategori Filtreleme Butonları -->
+                <div id="category-filters" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mt-10">
+                    <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-navy text-white shadow-md transition-all">
+                        Tümü
+                    </button>
+                    <button data-category="isi" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        Isı Yalıtımı
+                    </button>
+                    <button data-category="su" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        Su Yalıtımı
+                    </button>
+                    <button data-category="yapi" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        Yapı Kimyasalları & Astarlar
+                    </button>
+                    
+                </div>
+
+                <!-- Ürün Kartları Grid Alanı -->
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-12"></div>
+
+                <!-- Alt Bilgilendirme Notu -->
+                <div class="mt-12 bg-slate-50 border border-slate-200/80 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-left">
+                        <div class="w-12 h-12 rounded-xl bg-brand-amber/20 text-brand-orange flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-brand-navy text-base">Aradığınız Özel Bir Yalıtım Ürünü mü Var?</h4>
+                            <p class="text-slate-600 text-sm">Toptan proje alımları ve özel ebat siparişleriniz için satış ekibimizle doğrudan iletişime geçebilirsiniz.</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20%C3%B6zel%20malzeme%20talebi%20ve%20toptan%20fiyat%20listesi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="shrink-0 inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-slate text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors">
+                        <i class="fa-brands fa-whatsapp text-[#25D366] text-lg"></i>
+                        <span>Satış Ekibine Yazın</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HİZMETLERİMİZ BÖLÜMÜ -->
+        <section id="hizmetlerimiz" class="py-20 lg:py-28 bg-brand-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                    <div class="max-w-2xl space-y-3">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-brand-orange text-xs font-bold uppercase tracking-wider">
+                            Uygulama Hizmetlerimiz
+                        </span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                            Profesyonel Mühendislik ve Uygulama Çözümleri
+                        </h2>
+                    </div>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-md">
+                        Sadece malzeme satışı değil, sertifikalı ustalarımızla keşiften teslimata kadar anahtar teslim yalıtım uygulamaları gerçekleştiriyoruz.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    
+                    <!-- Hizmet 1 -->
+                    <div class="group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-orange-50 group-hover:bg-brand-orange text-brand-orange group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                                <i class="fa-solid fa-building-shield"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-brand-navy mb-3">Dış Cephe Mantolama</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Taşyünü ve karbonlu EPS levhalar ile binalarınızın dış cephesini ısı kayıplarına karşı izole ediyor, modern dekoratif sıva ile estetik bir görünüm kazandırıyoruz.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20D%C4%B1%C5%9F%20Cephe%20Mantolama%20uygulamas%C4%B1%20i%C3%A7in%20ke%C5%9Fif%20ve%20fiyat%20bilgisi%20almak%20istiyorum." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-sm font-semibold text-brand-orange group-hover:translate-x-1 transition-transform">
+                            <span>Teklif Al</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Hizmet 2 -->
+                    <div class="group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-sky-50 group-hover:bg-sky-600 text-sky-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                                <i class="fa-solid fa-water"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-brand-navy mb-3">Temel & Perde Su Yalıtımı</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Bohçalama membran sistemleri, sürme esaslı bitüm-poliüretan kaplamalar ve drenaj levhaları ile temel betonunu yeraltı sularından tam koruma altına alıyoruz.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20Temel%20ve%20Perde%20Su%20Yal%C4%B1t%C4%B1m%C4%B1%20hizmetiniz%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-sm font-semibold text-brand-orange group-hover:translate-x-1 transition-transform">
+                            <span>Teklif Al</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Hizmet 3 -->
+                    <div class="group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 group-hover:bg-brand-amber text-brand-amber group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                                <i class="fa-solid fa-house-chimney-crack"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-brand-navy mb-3">Çatı & Teras İzolasyonu</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Açık teraslar, eğimli çatılar ve gizli dereler için UV dayanımlı poliüretan likit membran, şıngıl altı örtü ve çatı şiltesi uygulamaları yapıyoruz.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20%C3%87at%C4%B1%20ve%20Teras%20%C4%B0zolasyonu%20hizmetiniz%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-sm font-semibold text-brand-orange group-hover:translate-x-1 transition-transform">
+                            <span>Teklif Al</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Hizmet 4 -->
+                    <div class="group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-50 group-hover:bg-emerald-600 text-emerald-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                                <i class="fa-solid fa-ear-listen"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-brand-navy mb-3">Endüstriyel & Mimari Ses Yalıtımı</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Jeneratör odaları, toplantı salonları, stüdyolar ve konut ortak duvarları için yüksek desibel kesici ağır EPDM bariyer ve akustik panel montajı.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20Ses%20Yal%C4%B1t%C4%B1m%C4%B1%20uygulamas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-sm font-semibold text-brand-orange group-hover:translate-x-1 transition-transform">
+                            <span>Teklif Al</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Hizmet 5 -->
+                    <div class="group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-50 group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-brand-navy mb-3">Epoksi & Poliüretan Zemin Kaplama</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Fabrika, otopark, depo ve gıda üretim tesisleri için hijyenik, tozumaz, ağır yüke ve kimyasallara dayanıklı endüstriyel zemin sistemleri.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20Epoksi%20Zemin%20Kaplama%20hizmetiniz%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-sm font-semibold text-brand-orange group-hover:translate-x-1 transition-transform">
+                            <span>Teklif Al</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Hizmet 6 -->
+                    <div class="group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-rose-50 group-hover:bg-rose-600 text-rose-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                                <i class="fa-solid fa-fire-extinguisher"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-brand-navy mb-3">Yangın Yalıtımı & Pasif Koruma</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                A1 sınıfı yanmaz taşyünü sistemler, yangın durdurucu mastikler ve kablo/boru geçiş yalıtımları ile yapılarınızı yangın riskine karşı güçlendiriyoruz.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20Yang%C4%B1n%20Yal%C4%B1t%C4%B1m%C4%B1%20uygulamalar%C4%B1n%C4%B1z%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-sm font-semibold text-brand-orange group-hover:translate-x-1 transition-transform">
+                            <span>Teklif Al</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. REFERANSLAR BÖLÜMÜ -->
+        <section id="referanslar" class="py-20 lg:py-28 bg-brand-navy text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-amber/20 text-brand-amber text-xs font-bold uppercase tracking-wider">
+                        Referanslarımız
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold">
+                        İmzamızı Taşıyan Seçkin Projeler
+                    </h2>
+                    <p class="text-slate-300 text-base">
+                        Konut siteleri, ticari plazalar, fabrikalar ve kamu yapılarında başarıyla tamamladığımız referans projelerimizden bazıları.
+                    </p>
+                </div>
+
+                <!-- Tamamlanan Proje Kartları -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Proje 1 -->
+                    <div class="group bg-brand-slate/80 rounded-2xl overflow-hidden border border-slate-700/80 hover:border-brand-amber/60 transition-all">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/600x400/1E293B/F59E0B?text=Vadi+Park+Konutlari'"
+                                 alt="Vadi Park Konutları" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-brand-amber text-xs font-bold px-3 py-1 rounded-lg border border-slate-700">
+                                Dış Cephe Mantolama
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading text-lg font-bold text-white">Vadi Park Rezidans & Konutları</h3>
+                            <p class="text-slate-400 text-sm mt-2">
+                                18.500 m² taşyünü dış cephe ısı yalıtımı ve temel bohçalama su izolasyonu uygulaması.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-4 border-t border-slate-700/70">
+                                <span><i class="fa-solid fa-location-dot text-brand-amber mr-1"></i> Çukurova / Adana</span>
+                                <span>18.500 m²</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proje 2 -->
+                    <div class="group bg-brand-slate/80 rounded-2xl overflow-hidden border border-slate-700/80 hover:border-brand-amber/60 transition-all">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/600x400/1E293B/F59E0B?text=Organize+Sanayi+Tesisi'"
+                                 alt="Akdeniz Lojistik ve Üretim Tesisi" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-sky-400 text-xs font-bold px-3 py-1 rounded-lg border border-slate-700">
+                                Çatı & Endüstriyel Yalıtım
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading text-lg font-bold text-white">Akdeniz Lojistik & Üretim Tesisi</h3>
+                            <p class="text-slate-400 text-sm mt-2">
+                                24.000 m² endüstriyel çatı su yalıtımı, poliüretan kaplama ve akustik makine dairesi izolasyonu.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-4 border-t border-slate-700/70">
+                                <span><i class="fa-solid fa-location-dot text-brand-amber mr-1"></i> Hacı Sabancı OSB</span>
+                                <span>24.000 m²</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proje 3 -->
+                    <div class="group bg-brand-slate/80 rounded-2xl overflow-hidden border border-slate-700/80 hover:border-brand-amber/60 transition-all">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/600x400/1E293B/F59E0B?text=Merkez+Is+Plazasi'"
+                                 alt="Nova Ticaret Merkezi" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-emerald-400 text-xs font-bold px-3 py-1 rounded-lg border border-slate-700">
+                                Ses & Giydirme Cephe Yalıtımı
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading text-lg font-bold text-white">Nova Plaza & İş Merkezi</h3>
+                            <p class="text-slate-400 text-sm mt-2">
+                                12.000 m² giydirme cephe yangın bariyeri, kat arası şap altı ses şiltesi ve teras su yalıtımı.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-4 border-t border-slate-700/70">
+                                <span><i class="fa-solid fa-location-dot text-brand-amber mr-1"></i> Seyhan / Adana</span>
+                                <span>12.000 m²</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- İş Ortağı / Çözüm Ortağı Markalar Şeridi -->
+                <div class="mt-16 pt-12 border-t border-slate-800">
+                    <p class="text-center text-xs font-semibold uppercase tracking-widest text-slate-400 mb-8">
+                        Yetkili Bayisi ve Uygulayıcısı Olduğumuz Lider Markalar
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl py-4 px-3 flex items-center justify-center font-heading font-extrabold text-slate-300 tracking-wider text-sm hover:text-brand-amber hover:border-brand-amber/40 transition-colors">
+                            İZOCAM
+                        </div>
+                        <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl py-4 px-3 flex items-center justify-center font-heading font-extrabold text-slate-300 tracking-wider text-sm hover:text-brand-amber hover:border-brand-amber/40 transition-colors">
+                            ONDULİNE
+                        </div>
+                        <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl py-4 px-3 flex items-center justify-center font-heading font-extrabold text-slate-300 tracking-wider text-sm hover:text-brand-amber hover:border-brand-amber/40 transition-colors">
+                            ROCKWOOL
+                        </div>
+                        <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl py-4 px-3 flex items-center justify-center font-heading font-extrabold text-slate-300 tracking-wider text-sm hover:text-brand-amber hover:border-brand-amber/40 transition-colors">
+                            WEBER
+                        </div>
+                        <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl py-4 px-3 flex items-center justify-center font-heading font-extrabold text-slate-300 tracking-wider text-sm hover:text-brand-amber hover:border-brand-amber/40 transition-colors">
+                            SIKA
+                        </div>
+                        <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl py-4 px-3 flex items-center justify-center font-heading font-extrabold text-slate-300 tracking-wider text-sm hover:text-brand-amber hover:border-brand-amber/40 transition-colors">
+                            BTM İZOLASYON
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. İLETİŞİM VE İŞ YERİ KONUMU BÖLÜMÜ -->
+        <section id="iletisim" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-brand-orange text-xs font-bold uppercase tracking-wider">
+                        Bize Ulaşın
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                        İletişim ve Mağaza Konumumuz
+                    </h2>
+                    <p class="text-slate-600 text-base">
+                        Ürünlerimiz hakkında bilgi almak, ücretsiz keşif talep etmek veya mağazamızı ziyaret etmek için bize dilediğiniz zaman ulaşabilirsiniz.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+                    
+                    <!-- SOL: İLETİŞİM BİLGİLERİ & WHATSAPP KARTI -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-brand-light rounded-3xl p-7 border border-slate-200/80 space-y-6">
+                            <h3 class="font-heading text-xl font-bold text-brand-navy">Merkez Ofis & Depo</h3>
+                            
+                            <div class="space-y-5">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 text-brand-orange flex items-center justify-center shrink-0 shadow-sm">
+                                        <i class="fa-solid fa-location-dot text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-brand-navy text-sm">Adres</h4>
+                                        <p class="text-slate-600 text-sm mt-1">Yeni Mah. 6225 Sk. No:24 Sarıçam/Adana</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 text-brand-orange flex items-center justify-center shrink-0 shadow-sm">
+                                        <i class="fa-solid fa-phone text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-brand-navy text-sm">Telefon & Satış Hattı</h4>
+                                        <a href="tel:+905403511066" class="text-slate-600 hover:text-brand-orange text-sm mt-1 block transition-colors">+90 (540) 351 1066</a>
+                                        <a href="tel:+905403511066" class="text-slate-600 hover:text-brand-orange text-sm block transition-colors">+90 (540) 351 1066</a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 text-brand-orange flex items-center justify-center shrink-0 shadow-sm">
+                                        <i class="fa-solid fa-envelope text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-brand-navy text-sm">E-Posta</h4>
+                                        <a href="mailto:info@talatyalitim.com.tr" class="text-slate-600 hover:text-brand-orange text-sm mt-1 block transition-colors">qazi.bektas@gmail.com</a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 text-brand-orange flex items-center justify-center shrink-0 shadow-sm">
+                                        <i class="fa-solid fa-clock text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-brand-navy text-sm">Çalışma Saatleri</h4>
+                                        <p class="text-slate-600 text-sm mt-1">Pazartesi - Cumartesi: 08:00 - 17:30</p>
+                                        <p class="text-slate-400 text-xs">Pazar: Kapalı</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Doğrudan WhatsApp İletişim Kartı -->
+                            <div class="pt-4 border-t border-slate-200">
+                                <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20web%20siteniz%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum." 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   class="flex items-center justify-between bg-[#25D366] hover:bg-[#1ebe5d] text-white p-4 rounded-2xl shadow-md transition-all group">
+                                    <div class="flex items-center gap-3.5">
+                                        <i class="fa-brands fa-whatsapp text-3xl"></i>
+                                        <div>
+                                            <div class="font-bold text-sm">WhatsApp Hızlı İletişim</div>
+                                            <div class="text-xs text-white/90">Anında fiyat ve stok bilgisi alın</div>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SAĞ: HIZLI WHATSAPP TEKLİF FORMU -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-brand-light rounded-3xl p-7 sm:p-9 border border-slate-200/80 h-full flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-heading text-xl font-bold text-brand-navy">Hızlı Bilgi & Keşif Formu</h3>
+                                <p class="text-slate-600 text-sm mt-1">Formu doldurduğunuzda talebiniz otomatik olarak WhatsApp mesajına dönüştürülerek uzman ekibimize iletilir.</p>
+                                
+                                <form id="whatsapp-contact-form" class="mt-6 space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label for="customer-name" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Adınız Soyadınız *</label>
+                                            <input type="text" id="customer-name" required placeholder="Örn: Ahmet Yılmaz" 
+                                                   class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 transition-all">
+                                        </div>
+                                        <div>
+                                            <label for="customer-phone" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Telefon Numaranız *</label>
+                                            <input type="tel" id="customer-phone" required placeholder="Örn: 0555 000 00 00" 
+                                                   class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 transition-all">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label for="service-type" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">İlgilendiğiniz Alan</label>
+                                            <select id="service-type" 
+                                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 transition-all">
+                                                <option value="Isı Yalıtımı & Mantolama">Isı Yalıtımı & Mantolama</option>
+                                                <option value="Su Yalıtımı & İzolasyon">Su Yalıtımı & İzolasyon</option>
+                                                <option value="Yapı Kimyasalları & Astarlar">Yapı Kimyasalları & Astarlar</option>
+                                                <option value="Çatı & Teras Yalıtımı">Çatı & Teras Yalıtımı</option>
+                                                <option value="Toptan Malzeme Tedariki">Toptan Malzeme Tedariki</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="project-area" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Tahmini Alan (m²) / İlçe</label>
+                                            <input type="text" id="project-area" placeholder="Örn: 250 m² - Çukurova" 
+                                                   class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 transition-all">
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="customer-message" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Mesajınız veya Ürün Talebiniz *</label>
+                                        <textarea id="customer-message" rows="4" required placeholder="İhtiyacınız olan ürünler veya uygulama detayları hakkında kısa bilgi yazabilirsiniz..." 
+                                                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 transition-all resize-none"></textarea>
+                                    </div>
+
+                                    <button type="submit" 
+                                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-navy hover:bg-brand-orange text-white font-semibold px-7 py-3.5 rounded-xl shadow-md transition-all">
+                                        <i class="fa-brands fa-whatsapp text-xl text-[#25D366]"></i>
+                                        <span>WhatsApp İle Gönder</span>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Bildirim Alanı -->
+                            <div id="form-feedback" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                <span>Mesajınız hazırlandı, WhatsApp penceresine yönlendiriliyorsunuz...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- İŞ YERİ KONUMU (ETKİLEŞİMLİ GOOGLE HARİTALAR IFRAME) -->
+                <div class="mt-12">
+    <div class="bg-brand-light p-3 rounded-3xl border border-slate-200/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+            <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-brand-orange animate-ping"></span>
+                <span class="font-heading font-bold text-brand-navy text-sm sm:text-base">Talat Yalıtım Merkez Mağaza & Depo Konumu</span>
+            </div>
+            <a href="https://www.google.com/maps?q=36.984048,35.3986585" target="_blank" rel="noopener noreferrer" 
+               class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-orange hover:underline">
+                <i class="fa-solid fa-diamond-turn-right"></i>
+                <span>Google Haritalar'da Yol Tarifi Al</span>
+            </a>
+        </div>
+        <div class="w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border border-slate-200">
+            <iframe 
+                title="Talat Yalıtım İş Yeri Konumu"
+                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1593.5394885442734!2d35.39865854142847!3d36.98404799562103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzbCsDU5JzAyLjYiTiAzNcKwMjMnNTguOSJF!5e0!3m2!1str!2str!4v1795759857365!5m2!1str!2str"
+                class="w-full h-full border-0 block"
+                style="width:100%; height:100%; border:0;"
+                allowfullscreen=""
+                loading="lazy"   
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>""
+        </div>
+    </div>
+</div>
+
+            </div>
+        </section>
+
+    </div>
+    <!-- ANA SAYFA İÇERİĞİ BİTİŞİ -->
+
+    <!-- UYGULAMALARIMIZ SAYFASI (Ana sayfada gizli durur, menüden tıklanınca açılır) -->
+    <section id="applications-view" class="hidden pt-12 pb-24 min-h-screen bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Üst Başlık ve Geri Dön Butonu -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
+                <div>
+                    <span class="text-brand-orange font-bold text-xs uppercase tracking-wider">Yapılan İşler</span>
+                    <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy mt-1">Uygulamalarımız</h1>
+                </div>
+                <button type="button" onclick="showHomeView(event)" class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-all">
+                    <i class="fa-solid fa-arrow-left text-brand-orange"></i>
+                    <span>Ana Sayfaya Dön</span>
+                </button>
+            </div>
+
+            <!-- Her Uygulama Farklı Kategoride Filtrelenir -->
+            <div class="flex flex-wrap gap-2.5 mb-12" id="application-filters">
+                <button type="button" class="app-filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-navy text-white transition-all" data-category="all">Tümü</button>
+                <button type="button" class="app-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all" data-category="mantolama">Dış Cephe Mantolama</button>
+                <button type="button" class="app-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all" data-category="cati">Çatı & Teras İzolasyon</button>
+                <button type="button" class="app-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all" data-category="temel">Temel & Perde Su Yalıtımı</button>
+                <button type="button" class="app-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all" data-category="ses">Yapı Kimyasalları & Astarlar</button>
+            </div>
+
+            <!-- Uygulama Kartları -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="applications-grid"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER (ALT BİLGİ) -->
+    <footer class="bg-brand-navy text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                
+                <!-- Kolon 1: Marka -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-slate flex items-center justify-center border border-slate-700">
+                            <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 5L34 15V31C34 32.6569 32.6569 34 31 34H9C7.34315 34 6 32.6569 6 31V15L20 5Z" stroke="#F8FAFC" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M12 21L20 15L28 21" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 27L20 21L28 27" stroke="#EA580C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl text-white">
+                            TALAT <span class="text-brand-amber">YALITIM</span>
+                        </span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Isı, su, ses ve yangın yalıtımı çözümlerinde kaliteli malzeme tedariki ve profesyonel mühendislik uygulamalarıyla yapılarınızı geleceğe hazırlıyoruz.
+                    </p>
+                </div>
+
+                <!-- Kolon 2: Hızlı Bağlantılar -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-base mb-4">Hızlı Menü</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#anasayfa" onclick="showHomeView(event, 'anasayfa')" class="hover:text-brand-amber transition-colors">Ana Sayfa</a></li>
+                        <li><a href="#hakkimizda" onclick="showHomeView(event, 'hakkimizda')" class="hover:text-brand-amber transition-colors">Hakkımızda</a></li>
+                        <li><a href="#urunlerimiz" onclick="showHomeView(event, 'urunlerimiz')" class="hover:text-brand-amber transition-colors">Ürün Kataloğu</a></li>
+                        <li><a href="#hizmetlerimiz" onclick="showHomeView(event, 'hizmetlerimiz')" class="hover:text-brand-amber transition-colors">Hizmetlerimiz</a></li>
+                        <li><a href="#uygulamalarimiz" onclick="showApplicationsView(event)" class="hover:text-brand-amber transition-colors">Uygulamalarımız</a></li>
+                        <li><a href="#referanslar" onclick="showHomeView(event, 'referanslar')" class="hover:text-brand-amber transition-colors">Referanslar</a></li>
+                        <li><a href="#iletisim" onclick="showHomeView(event, 'iletisim')" class="hover:text-brand-amber transition-colors">İletişim & Konum</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolon 3: Ürün Grupları -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-base mb-4">Ürün Gruplarımız</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#urunlerimiz" onclick="showHomeView(event, 'urunlerimiz')" class="hover:text-brand-amber transition-colors">Taşyünü & EPS Mantolama</a></li>
+                        <li><a href="#urunlerimiz" onclick="showHomeView(event, 'urunlerimiz')" class="hover:text-brand-amber transition-colors">Bitümlü Su Yalıtım Membranları</a></li>
+                        <li><a href="#urunlerimiz" onclick="showHomeView(event, 'urunlerimiz')" class="hover:text-brand-amber transition-colors">Poliüretan & Likit İzolasyon</a></li>
+                        <li><a href="#urunlerimiz" onclick="showHomeView(event, 'urunlerimiz')" class="hover:text-brand-amber transition-colors">Yapı Kimyasalları & Astarlar</a></li>
+                        <li><a href="#urunlerimiz" onclick="showHomeView(event, 'urunlerimiz')" class="hover:text-brand-amber transition-colors">Çatı Şilteleri & Drenaj Levhaları</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolon 4: Hızlı Destek -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-base mb-4">Müşteri Hizmetleri</h4>
+                    <p class="text-slate-400 text-sm mb-4">
+                        Teknik detaylar ve güncel fiyat listesi için WhatsApp hattımızdan bize anında ulaşabilirsiniz.
+                    </p>
+                    <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20bilgi%20almak%20istiyorum." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp İle Bağlan</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 Talat Yalıtım İzolasyon ve Yapı Sistemleri. Tüm hakları saklıdır.</p>
+                <p>Profesyonel Isı, Su ve Ses Yalıtım Çözümleri</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SAĞ ALT KÖŞEDE SABİT YÜZEN WHATSAPP BUTONU -->
+    <a href="https://wa.me/905403511066?text=Merhaba%20Talat%20Yal%C4%B1t%C4%B1m%2C%20yal%C4%B1t%C4%B1m%20%C3%BCr%C3%BCnleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="WhatsApp İle İletişime Geçin"
+       class="whatsapp-pulse fixed bottom-6 right-6 z-40 flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl transition-transform hover:scale-105 group">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+        <span class="hidden sm:inline-block font-semibold text-sm pr-1">WhatsApp Bilgi Hattı</span>
+    </a>
+
+    <!-- ÜRÜN DETAY İNCELEME MODALI (AÇILIR PENCERE) -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+        <div id="modal-backdrop" class="modal-backdrop fixed inset-0 bg-brand-navy/75 backdrop-blur-sm opacity-0"></div>
+        
+        <div id="modal-panel" class="modal-panel relative bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-slate-200 opacity-0 scale-95 z-10">
+            <button id="close-modal-btn" aria-label="Pencereyi Kapat" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center shadow-sm transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-5 bg-slate-100 relative min-h-[240px] md:min-h-full">
+                    <img id="modal-product-img" src="" alt="" class="w-full h-full object-cover">
+                    <span id="modal-product-badge" class="absolute top-4 left-4 bg-brand-navy/90 text-brand-amber text-xs font-bold px-3 py-1.5 rounded-xl backdrop-blur-sm">
+                        Kategori
+                    </span>
+                </div>
+
+                <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 id="modal-product-title" class="font-heading text-2xl font-extrabold text-brand-navy pr-8">
+                            Ürün Adı
+                        </h3>
+                        <p id="modal-product-desc" class="text-slate-600 text-sm leading-relaxed mt-3">
+                            Ürün detaylı açıklaması burada yer alacak.
+                        </p>
+
+                        <div class="mt-6">
+                            <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-brand-orange"></i>
+                                <span>Teknik Özellikler & Standartlar</span>
+                            </h4>
+                            <div class="bg-slate-50 rounded-2xl border border-slate-200/80 divide-y divide-slate-200/80 overflow-hidden" id="modal-specs-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 space-y-3">
+                        <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" 
+                           class="w-full flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm sm:text-base py-4 px-6 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>WhatsApp Üzerinden Bilgi ve Fiyat Al</span>
+                        </a>
+                        <p class="text-center text-xs text-slate-400">
+                            <i class="fa-solid fa-shield-halved text-brand-orange mr-1"></i>
+                            Toptan ve perakende metraj bazlı güncel fiyat teklifi için doğrudan satış temsilcimize bağlanırsınız.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- UYGULAMA GALERİ MODALI (INSTAGRAM CAROUSEL MANTIĞI) -->
+    <div id="app-gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+        <div id="app-modal-backdrop" class="fixed inset-0 bg-brand-navy/85 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="relative bg-white w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-slate-200 z-10 grid grid-cols-1 lg:grid-cols-12">
+            <!-- Kapat Butonu -->
+            <button id="close-app-modal-btn" type="button" aria-label="Pencereyi Kapat"
+                    class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-brand-navy/80 hover:bg-brand-orange text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- SOL: FOTOĞRAF GEÇİŞ ALANI -->
+            <div id="app-carousel-stage" class="lg:col-span-7 relative bg-slate-950 flex items-center justify-center min-h-[300px] sm:min-h-[420px] select-none overflow-hidden">
+                <img id="app-modal-img" src="" alt="" class="w-full h-full max-h-[520px] object-contain transition-opacity duration-200">
+
+                <!-- Sol / Sağ Oklar (Birden fazla fotoğrafta görünür) -->
+                <button id="app-prev-img-btn" type="button" aria-label="Önceki Fotoğraf"
+                        class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-brand-orange text-white backdrop-blur-md flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button id="app-next-img-btn" type="button" aria-label="Sonraki Fotoğraf"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-brand-orange text-white backdrop-blur-md flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <!-- Üst Sayaç (1 / 3) -->
+                <div id="app-photo-counter" class="hidden absolute top-4 left-4 z-20 bg-black/65 text-white text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">
+                    1 / 1
+                </div>
+
+                <!-- Alt Instagram Nokta Göstergeleri -->
+                <div id="app-photo-dots" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-full backdrop-blur-sm"></div>
+            </div>
+
+            <!-- SAĞ: UYGULAMA DETAY & WHATSAPP -->
+            <div class="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between space-y-6 bg-white">
+                <div class="space-y-3 pr-6">
+                    <span id="app-modal-badge" class="inline-block bg-orange-100 text-brand-orange text-xs font-bold px-3 py-1 rounded-lg">
+                        Kategori
+                    </span>
+                    <h3 id="app-modal-title" class="font-heading text-xl sm:text-2xl font-extrabold text-brand-navy">
+                        Uygulama Başlığı
+                    </h3>
+                    <p id="app-modal-desc" class="text-slate-600 text-sm leading-relaxed">
+                        Uygulama açıklaması.
+                    </p>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 space-y-3">
+                    <a id="app-modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Bu Uygulama İçin Bilgi Al</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const WHATSAPP_NUMBER = "905403511066";
+
+        const productsData = [
+            {
+                id: 1,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "Mapei Mapelastic Smart",
+                shortDesc: "2 mm'ye kadar çatlak köprüleme özellikli, fırça ve rulo ile kolayca uygulanan çift bileşenli elastik su yalıtım harcı.",
+                fullDesc: "2 mm kalınlığa kadar çatlak köprüleme özelliğine sahip, çift bileşenli, yüksek elastikiyetli çimento esaslı su yalıtım harcıdır. Fırça veya rulo ile kolayca uygulanabilen akıcı kıvamı sayesinde düzensiz yüzeylerde bile eksiz, dayanıklı ve tam sızdırmaz bir koruma katmanı oluşturur.",
+                image: "img/ürünler/mapeismart.jpg",
+                specs: [
+                    { label: "Standart Sınıf", value: "EN 1504-2 (C) (PI-MC-IR) & EN 14891" },
+                    { label: "Çatlak Köpürleme", value: "2 mm'ye kadar (-20°C'de dahi elastik)" },
+                    { label: "Uygulama Kalınlığı", value: "En az 2 mm (2 kat halinde)" },
+                    { label: "Sarfiyat", value: "30 kg Set (20 kg Torba + 10 kg Bidon)" },
+                    { label: "Uygulama Alanı", value: "Teras, Balkon, Havuz, Temel, Islak Hacimler" }
+                ]
+            },
+            {
+                id: 2,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "KÖSTER KB-Pur IN 7",
+                shortDesc: "Su ile temas ettiğinde genleşerek beton çatlaklarını kalıcı olarak tıkayan, çift bileşenli poliüretan enjeksiyon reçinesi.",
+                fullDesc: "Çatlakların su yalıtımında kullanılan, düşük viskoziteli ve çift bileşenli poliüretan enjeksiyon reçinesidir. Su ile temas ettiğinde hızla köpürerek hacminin 30 katına kadar genleşir; basınçlı su sızıntılarını anında keser ve betonarme yapılardaki kılcal veya aktif çatlakları kalıcı olarak kapatır.",
+                image: "img/ürünler/köster.webp",
+                specs: [
+                    { label: "Ürün Tipi", value: "Çift Bileşenli Poliüretan Enjeksiyon Reçinesi (A + B)" },
+                    { label: "Viskozite (25°C)", value: "~ 140 - 180 mPa.s (Düşük viskoziteli, derin nüfuz)" },
+                    { label: "Genleşme Oranı", value: "Su ile temasta ~ 1 : 30 hacim artışı" },
+                    { label: "Reaksiyon Süresi: Başlangıç", value: "15 sn / Bitiş ~ 60 sn" },
+                    { label: "Ambalaj", value: "5,5 kg Set (5 kg A Bileşeni + 0,5 kg B Bileşeni)" },
+                    { label: "Uygulama Alanı", value: "Tünel, Metro, Baraj, Temel, Perde Beton ve Asansör Çukuru Çatlakları" }
+                ]
+            },
+            {
+                id: 3,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "Kalekim 3131 Elastikor",
+                shortDesc: "Çatılar, teraslar ve dış cephelerde fırça veya rulo ile uygulanan, UV dayanımlı ve yüksek elastikiyetli sıvı su yalıtım kaplaması.",
+                fullDesc: "Elastomerik reçine esaslı, tek bileşenli ve kullanıma hazır sıvı su yalıtım malzemesidir. UV ışınlarına ve düşük sıcaklıklara yüksek dayanım gösterir; fırça veya rulo ile uygulanarak yüzeyde eksiz, su buharı geçirimli ve çatlak köprüleme kabiliyeti yüksek esnek bir yalıtım tabakası oluşturur.",
+                image: "img/ürünler/kalekim.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Elastomerik Reçine Esaslı Sıvı Su Yalıtımı (Tek Bileşenli)" },
+                    { label: "Sarfiyat:", value: "1,5 kg/m² (1 mm kuru film kalınlığ1 m x 10 ı için)" },
+                    { label: "Uygulama Kalınlığı", value: "Yatayda 3 kat (1 - 1,5 mm) / Dikeyde 2 kat (0,75 - 1 mm)" },
+                    { label: "Sıcaklık Dayanımı", value: "-30°C ile +80°C arası" },
+                    { label: "Uygulama Alanı", value: "Eğimli Çatılar, Teraslar, Dış Cepheler, Baca Dipleri ve Saçaklar" }
+                ]
+            },
+            {
+                id: 4,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "Mapei Aquaflex Roof",
+                shortDesc: "Ek yeri oluşturmayan, güneş ışınlarına ve göllenmeye dayanıklı tek bileşenli likit membran.",
+                fullDesc: "Fırça, rulo veya havasız sprey ile kolayca uygulanan, kürlendiğinde eksiz ve yüksek elastikiyete sahip kauçuksu bir tabaka oluşturan poliüretan esaslı su yalıtım malzemesidir. Açık teraslar, balkonlar ve metal çatılar için idealdir.",
+                image: "img/ürünler/aquaflex.jpg",
+                specs: [
+                    { label: "Kopmada Uzama", value: "> %450 Yüksek Elastikiyet" },
+                    { label: "Sıcaklık Dayanımı", value: "-30°C ile +90°C Arası" },
+                    { label: "Ambalaj Seçenekleri", value: "5 kg / 25 kg Metal Kova" },
+                    { label: "Tüketim Miktarı", value: "1,2 - 1,5 kg/m² (2 Kat)" },
+                    { label: "Uygulama Alanı", value: "Açık Teras, Balkon, Gizli Dere, Çatı" }
+                ]
+            },
+            {
+                id: 5,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "ISOWEIR U96 Su Kesici",
+                shortDesc: "Temelden çatıya kadar tüm yüzeylerde fırça veya rulo ile uygulanan, eksiz ve esnek sıvı su yalıtım kaplaması.",
+                fullDesc: "Temelden çatıya kadar geniş bir kullanım alanına sahip, kullanıma hazır sıvı su yalıtım kaplamasıdır. Fırça, rulo veya püskürtme yöntemiyle kolayca uygulanır; kuruduğunda yüzeyde ek yeri olmayan, esnek ve su geçirimsiz bir koruma katmanı oluşturur.",
+                image: "img/ürünler/ısoweiru96.webp",
+                specs: [
+                    { label: "Ürün Tipi", value: "Kullanıma Hazır Sıvı Su Yalıtım Kaplaması" },
+                    { label: "Uygulama Şekli", value: "Fırça, Rulo veya Püskürtme" },
+                    { label: "Sarfiyat", value: "~ 1,0 - 1,5 kg/m² (2 Kat Uygulama)" },
+                    { label: "Kuruma Süresi", value: "Katlar arası 4-6 saat / Tam kuruma 24 saat" },
+                    { label: "Ambalaj Seçenekleri", value: "K5 kg, 10 kg ve 20 kg Plastik Kova" },
+                    { label: "Uygulama Alanı", value: "Teras, Çatı, Islak Hacimler, Temel ve Dış Cepheler" }
+                ]
+            },
+            {
+                id: 6,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "BTM Bitusmart High HP300",
+                shortDesc: "Şalumo gerektirmeden soğuk uygulamalı olarak yapıştırılan, kendinden yapışkanlı SBS katkılı su yalıtım membranı.",
+                fullDesc: "Yüksek kaliteli polimer (SBS) katkılı bitümden üretilen, kendinden yapışkanlı su yalıtım örtüsüdür. Şalumo alevi gerektirmeden koruyucu filmi sıyrılarak doğrudan yüzeye yapıştırılır; ısı yalıtım levhaları (EPS/XPS), ahşap çatılar ve yangın riski taşıyan alanlarda güvenli, hızlı ve tam sızdırmaz bir yalıtım sağlar.",
+                image: "img/ürünler/hp300.jpg",
+                specs: [
+                    { label: "Uygulama Şekli", value: "Kendinden Yapışkanlı (Soğuk Uygulamalı / Şalumosuz)" },
+                    { label: "Taşıyıcı Tipi", value: "Polyester Keçe / Cam Tülü Takviyeli" },
+                    { label: "Kalınlık Seçenekleri", value: " 2 mm / 3 mm" },
+                    { label: "Rulo Ebatları", value: "1 m x 10 m (10 m² / Rulo) veya 1 m x 15 m" },
+                    { label: "Uygulama Alanı", value: "Isı Yalıtım Levhası Üzeri, Ahşap Çatı, Temel Perde ve Islak Hacimler" }
+                ]
+            },
+            {
+                id: 7,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "BTM Bitulast BTL 200",
+                shortDesc: "Temel, perde duvar ve ıslak hacimlerde fırça veya rulo ile uygulanan, kauçuk katkılı bitüm esaslı likit membran.",
+                fullDesc: "Tek bileşenli, su bazlı ve kauçuk katkılı elastomerik bitümlü likit su yalıtım membranıdır. Soğuk uygulamalı olarak fırça, rulo veya püskürtme tabancası ile kolayca sürülür; su buharlaşarak kuruduğunda yüzeyde ek yeri bulunmayan, esnek ve yüksek su geçirimsizliğe sahip dayanıklı bir yalıtım katmanı oluşturur.",
+                image: "img/ürünler/btl200.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Ürün Tipi" },
+                    { label: "Uygulama Şekli", value: "Fırça, Rulo veya Püskürtme (Soğuk Uygulamalı)" },
+                    { label: "Sarfiyat", value: "~ 1,5 - 2,0 kg/m² (2 Kat Uygulama)" },
+                    { label: "Kuruma Süresi", value: "Dokunma ~ 2-3 saat / Tam kuruma 24 saat" },
+                    { label: "Ambalaj", value: "17 kg Plastik Kova" },
+                    { label: "Uygulama Alanı", value: "Temel, Perde Duvar, Balkon, Banyo ve Islak Hacimler" }
+                ]
+            },
+            {
+                id: 8,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "QIS ACRI-MAX",
+                shortDesc: "Çatı, teras ve dış cephelerde fırça veya rulo ile uygulanan, UV dayanımlı elastomerik reçine esaslı yalıtım kaplaması",
+                fullDesc: "Elastomerik reçine esaslı, tek bileşenli ve kullanıma hazır sıvı su yalıtım kaplamasıdır. Fırça, rulo veya püskürtme yöntemiyle kolayca uygulanır; kuruduğunda güneş ışınlarına (UV) ve zorlu hava koşullarına dayanıklı, eksiz ve yüksek elastikiyete sahip su geçirimsiz bir katman oluşturur.",
+                image: "img/ürünler/ACRI-MAX.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Elastomerik Reçine Esaslı Yalıtım Kaplaması" },
+                    { label: "Uygulama Şekli:", value: "Fırça, Rulo veya Püskürtme" },
+                    { label: "Sarfiyat", value: "~ 1,0 - 1,5 kg/m² (2 Kat Uygulama)" },
+                    { label: "Kuruma Süresi", value: "Katlar arası 4 - 6 saat / Tam kuruma 24 saat" },
+                    { label: "Ambalaj Seçenekleri", value: "5 kg, 10 kg ve 20 kg Plastik Kova" },
+                    { label: "Uygulama Alanı", value: "Çatı, Teras, Dış Cephe, Saçak ve Oluk Detayları" }
+                ]
+            },
+            {
+                id: 9,
+                category: "isi",
+                categoryLabel: "Isı Yalıtımı",
+                title: "Yüksek Basma Dayanımlı XPS Isı Yalıtım Levhası",
+                shortDesc: "Subasman, ters teras çatı ve soğuk hava depoları için su emmeyen, yüksek yoğunluklu ısı yalıtım levhası.",
+                fullDesc: "Kapalı gözenekli homojen hücre yapısı sayesinde bünyesine kesinlikle su almayan XPS levhalar; temel perde korumasında, subasman kotlarında ve üzerinde yürünen teras çatılarda uzun ömürlü ısı yalıtımı sunar. Yüksek basma mukavemeti ile ağır yük altında dahi formunu korur",
+                image: "img/ürünler/xps.jpg",
+                specs: [
+                    { label: "Isı İletkenlik (λ", value: "0,030 - 0,033 W/mK" },
+                    { label: "Basma Dayanımı:", value: "200 kPa - 300 kPa" },
+                    { label: "Su Emme Oranı", value: "%0,5'ten az (Hacimce)" },
+                    { label: "Plaka Ölçüsü", value: "60 cm x 125 cm (Binili / Düz)" },
+                    { label: "Kalınlık Seçenekleri", value: "3 cm, 4 cm, 5 cm, 6 cm, 8 cm, 10 cm" },
+                    { label: "Uygulama Alanı", value: "Subasman, Temel Perde, Ters Çatı, Zemin ve Soğuk Hava Depoları" }
+                ]
+            },
+            {
+                id: 10,
+                category: "yapi",
+                categoryLabel: "Yapı Kimyasalları & Astarlar",
+                title: "Polywap İZK 7000 Brüt Beton Astarı",
+                shortDesc: "Parlak ve pürüzsüz brüt beton yüzeylerde sıva ve harçların yapışma mukavemetini artıran polimer ve mineral esaslı aderans astarı.",
+                fullDesc: "Polimer ve özel mineral dolgularla formüle edilmiş, kullanıma hazır brüt beton astarıdır. Düşük emiciliğe sahip parlak ve pürüzsüz beton yüzeylerde pürüzlü bir tutunma tabakası oluşturarak alçı, çimento esaslı sıva ve seramik yapıştırıcılarının yüzeye yüksek mukavemetle yapışmasını sağlar.",
+                image: "img/ürünler/poly.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Polimer ve Özel Mineral Esaslı Brüt Beton Astarı" },
+                    { label: "Uygulama Şekli:", value: "Fırça veya Rulo " },
+                    { label: "Sarfiyat", value: "~ 0,15 - 0,25 kg/m² (Yüzey emiciliğine bağlı)" },
+                    { label: "Kuruma Süresi", value: "Sıva uygulaması öncesi ~ 2 - 4 saat" },
+                    { label: "Ambalaj Seçenekleri", value: "12 kg Plastik Kova" },
+                    { label: "Uygulama Alanı", value: "İç ve Dış Mekan Brüt Beton Tavan, Perde Duvar ve Kolon Yüzeyleri" }
+                ]
+            },
+            {
+                id: 11,
+                category: "yapi",
+                categoryLabel: "Yapı Kimyasalları",
+                title: "Fixa Fayans ve Seramik Yapıştırma Harcı (C1T)",
+                shortDesc: "İç ve dış mekanlarda fayans ve seramik kaplamaların güvenli şekilde yapıştırılmasını sağlayan kayma özelliği azaltılmış çimento esaslı harç.",
+                fullDesc: "Çimento esaslı, kayma özelliği azaltılmış (T) ve standart aderansa sahip (C1) fayans ve seramik yapıştırma harcıdır. Kolay taraklanabilen kıvamı sayesinde dikey yüzeylerde seramik kaymasını minimuma indirir; iç ve dış mekan zemin ile duvar uygulamalarında sağlam tutunma sağlar.",
+                image: "img/ürünler/fixa.jpg",
+                specs: [
+                    { label: "Standart / Sınıf", value: "TS EN 12004 - C1T (Çimento Esaslı, Kayma Özelliği Azaltılmış)" },
+                    { label: "Ürün Kodu:", value: "10125" },
+                    { label: "Ambalaj:", value: "25 kg Kraft Torba" },
+                    { label: "Uygulama Şekli", value: "Dişli Mala ile Taraklama" },
+                    { label: "Uygulama Alanı", value: "İç ve Dış Mekan Seramik, Fayans ve Benzeri Kaplamalar" }
+                ]
+            },
+            {
+                id: 12,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "weber.dry SS-10 Tam Elastik Su Yalıtım Harc",
+                shortDesc: "Yüzme havuzları, su depoları, teras ve ıslak hacimlerde fırça veya mala ile uygulanan, çift bileşenli tam elastik su yalıtım harcı.",
+                fullDesc: "Çimento ve akrilik polimer dispersiyon esaslı, çift bileşenli ve tam elastik su yalıtım harcıdır. Yüksek çatlak köprüleme kabiliyeti ve su basıncına dayanımı sayesinde yüzme havuzları, içme suyu depoları, teraslar ve ıslak hacimlerde güvenle kullanılır; eksiz ve kalıcı bir su geçirimsizlik tabakası oluşturur.",
+                image: "img/ürünler/weber.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Çift Bileşenli, Çimento Esaslı Tam Elastik Su Yalıtım Harcı" },
+                    { label: "Standart / Sınıf:", value: "TS EN 14891 (CM O2P) & TS EN 1504-2" },
+                    { label: "Sarfiyat", value: "~ 2,5 - 3,5 kg/m² (2 Kat Uygulama" },
+                    { label: "Uygulama Şekli", value: "Fırça, Rulo veya Mala (En az 2 kat)" },
+                    { label: "Ambalaj Seçenekleri", value: "30 kg Set (20 kg Torba + 10 kg Bidon" },
+                    { label: "Uygulama Alanı", value: "30 kg Set (20 kg Torba + 10 kg Bidon" }
+                ]
+            },
+            {
+                id: 13,
+                category: "isi",
+                categoryLabel: "Isı Yalıtımı",
+                title: "Grosskleber G4002 Isı Yalıtım Levha Yapıştırıcısı",
+                shortDesc: "Dış cephe mantolama sistemlerinde EPS, XPS ve taşyünü ısı yalıtım levhalarının yüzeye yüksek mukavemetle yapıştırılmasını sağlayan çimento esaslı harç.",
+                fullDesc: "Çimento esaslı, polimer takviyeli, yüksek yapışma gücüne ve esnekliğe sahip ısı yalıtım levha yapıştırma harcıdır. Dış cephe mantolama uygulamalarında EPS, XPS ve taşyünü levhaların beton, tuğla ve sıvalı yüzeylere sarkma yapmadan güvenle yapıştırılmasını sağlar.",
+                image: "img/ürünler/gross402.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Çimento Esaslı Isı Yalıtım Levha Yapıştırıcısı" },
+                    { label: "Uygulama Şekli:", value: "Çerçeve ve Öbekleme (Nokta) veya Taraklama Yöntemi" },
+                    { label: "Standart / Sınıf", value: "TS EN 13499 / ETAG 004 Uyumlu" },
+                    { label: "Sarfiyat", value: "~ 4,0 - 5,0 kg/m² (Yüzey düzgünlüğüne bağlı)" },
+                    { label: "Ambalaj Seçenekleri", value: "25 kg Kraft Torba" },
+                    { label: "Uygulama Alanı", value: "İç ve Dış Cephe Mantolama Sistemleri (EPS, XPS, Taşyünü Levhalar)" }
+                ]
+            },
+            {
+                id: 14,
+                category: "isi",
+                categoryLabel: "Isı Yalıtımı",
+                title: "Grosskleber G4003 Isı Yalıtım Levha Sıvası",
+                shortDesc: "Dış cephe mantolama sistemlerinde EPS, XPS ve taşyünü levhaların üzerinin donatı filesi ile sıvanmasını sağlayan elyaf takviyeli yüzey sıvası.",
+                fullDesc: "Çimento esaslı, polimer ve özel elyaf katkılı, yüksek esnekliğe ve çatlama direncine sahip ısı yalıtım levha sıvasıdır. Dış cephe mantolama uygulamalarında EPS, XPS ve taşyünü levhaların üzerine donatı filesi ile birlikte uygulanarak darbelere ve zorlu hava koşullarına dayanıklı sağlam bir yüzey oluşturur.",
+                image: "img/ürünler/gross4003.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Çimento esaslı, polimer ve özel elyaf katkılı, yüksek esnekliğe ve çatlama direncine sahip ısı yalıtım levha sıvasıdır. Dış cephe mantolama uygulamalarında EPS, XPS ve taşyünü levhaların üzerine donatı filesi ile birlikte uygulanarak darbelere ve zorlu hava koşullarına dayanıklı sağlam bir yüzey oluşturur." },
+                    { label: "Standart / Sınıf:", value: "TS 13566 / ETAG 004 Uyumlu" },
+                    { label: "Uygulama Şekli", value: "Çelik Mala ve Donatı Filesi ile (2 Kat Uygulama)" },
+                    { label: "Sarfiyat", value: "~ 4,0 - 5,0 kg/m² (Toplam 3-4 mm kalınlık için)" },
+                    { label: "Ambalaj Seçenekleri", value: "25 kg Kraft Torba" },
+                    { label: "Uygulama Alanı", value: "İç ve Dış Cephe Mantolama Sistemleri (EPS, XPS, Taşyünü Levha Üzeri)" }
+                ]
+            },
+            {
+                id: 15,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "Aragonit Lastexin 2K Tam Elastik Su Yalıtım Harcı",
+                shortDesc: "Temel, perde duvar, teras, havuz ve ıslak hacimlerde fırça veya mala ile uygulanan, çift bileşenli tam elastik su yalıtım harcı.",
+                fullDesc: "Çimento ve akrilik polimer dispersiyon esaslı, çift bileşenli, tam elastik su yalıtım harcıdır. Yüksek çatlak köprüleme özelliği ve pozitif/negatif su basıncına dayanımı sayesinde ıslak hacimlerden yüzme havuzlarına, temellerden teraslara kadar geniş bir alanda eksiz ve kesin su geçirimsizlik sağlar.",
+                image: "img/ürünler/aragonit2k.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Çift Bileşenli, Çimento Esaslı Tam Elastik Su Yalıtım Harcı" },
+                    { label: "Standart / Sınıf:", value: "TS EN 14891 Uyumlu" },
+                    { label: "Uygulama Şekli", value: "Fırça, Rulo veya Mala (En az 2 kat)" },
+                    { label: "Sarfiyat", value:  "~ 2,5 - 3,5 kg/m² (2 Kat Uygulama)" },
+                    { label: "Ambalaj Seçenekleri", value: "30 kg Set (20 kg Torba + 10 kg Bidon)" },
+                    { label: "Uygulama Alanı", value: "Banyo, Balkon, Teras, Yüzme Havuzu, Su Deposu ve Temel Perdeler" }
+                ]
+            },
+            {
+                id: 16,
+                category: "yapi",
+                categoryLabel: "Yapı Kimyasalları",
+                title: "Aragonit YT 404 Lifli Yapısal Tamir Harcı",
+                shortDesc: "Betonarme yapı elemanlarının onarımı ve güçlendirilmesinde kullanılan, yüksek mukavemetli lif takviyeli yapısal tamir harcı.",
+                fullDesc: "Çimento esaslı, polimer modifiye ve özel lif (fiber) takviyeli, yüksek mekanik dayanıma sahip yapısal tamir harcıdır. Büzülme (rötre) yapmayan formülü sayesinde kolon, kiriş ve perde betonlardaki derin boşlukların doldurulmasında, yüzey onarımlarında ve güçlendirme uygulamalarında üstün tutunma sağlar.",
+                image: "img/ürünler/yt404.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Çimento Esaslı, Lif Takviyeli Yapısal Tamir Harcı" },
+                    { label: "Standart / Sınıf:", value: "TS EN 1504-3 (R3 / R4 Sınıfı)" },
+                    { label: "Uygulama Kalınlığı", value: "Tek katta 10 mm - 40 mm arası" },
+                    { label: "Sarfiyat", value: "~ 1,8 - 2,0 kg/m² (1 mm kalınlık için)" },
+                    { label: "Ambalaj Seçenekleri", value: "25 kg Kraft Torba" },
+                    { label: "Uygulama Alanı", value: "Kolon, Kiriş, Perde Beton, Köprü, Viyadük ve Endüstriyel Zemin Onarımları" }
+                ]
+            },
+            {
+                id: 17,
+                category: "isi",
+                categoryLabel: "Isı Yalıtımı",
+                title: "İzocam Camyünü Çatı Şiltesi",
+                shortDesc: "Kullanılmayan çatı araları ve mertek aralarında yüksek ısı ve ses yalıtımı sağlayan, A1 sınıfı yanmaz camyünü şilte.",
+                fullDesc: "İnorganik hammaddelerin yüksek sıcaklıklarda ergitilerek elyaf haline getirilmesiyle üretilen camyünü çatı şiltesidir. Hafif ve esnek yapısı sayesinde çatı konstrüksiyonuna boşluk bırakmadan tam uyum sağlar; yazın aşırı ısınmayı, kışın ısı kayıplarını önlerken üstün akustik konfor ve A1 sınıfı yangın güvenliği sunar.",
+                image: "img/ürünler/izocamsari.jpg",
+                specs: [
+                    { label: "Isı İletkenlik (λ", value: "0,040 - 0,044 W/mK" },
+                    { label: "Yangın Tepki Sınıfı:", value: "A1 (Hiç Yanmaz - Kaplamasız)" },
+                    { label: "Sertifika / Standart", value: "TS EN 13162 & EUCEB Belgeli" },
+                    { label: "Kalınlık Seçenekleri", value: "5 cm, 8 cm, 10 cm, 12 cm, 15 cm" },
+                    { label: "Rulo Ölçüleri", value: "120 cm x 1000 cm (12 m² / Rulo)" },
+                    { label: "Uygulama Alanı", value: "Kullanılmayan Çatı Arası Döşemeler, Ahşap ve Metal Oturtma Çatılar" }
+                ]
+            },
+            {
+                id: 18,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "BTM BTR 100 Bitüm Emülsiyon Astar",
+                shortDesc: "Bitümlü membran ve likit yalıtım uygulamaları öncesinde yüzeyi hazırlayan, su bazlı bitüm emülsiyon astar",
+                fullDesc: "Su bazlı, soğuk uygulamalı bitüm emülsiyon astardır. Bitümlü su yalıtım membranları ve likit membran uygulamaları öncesinde beton yüzeydeki tozları bağlar, gözenekleri doldurur ve yalıtım katmanının yüzeye maksimum mukavemetle yapışmasını sağlar.",
+                image: "img/ürünler/btr100.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Su Bazlı Bitüm Emülsiyon Astar" },
+                    { label: "Uygulama Şekli:", value: "Fırça, Rulo veya Püskürtme (Soğuk Uygulamalı)" },
+                    { label: "Sarfiyat", value: "0,400 kg/m² (Yüzey emiciliğine bağlı)" },
+                    { label: "Kuruma Süresi", value: "~ 4 - 5 saat (Hava koşullarına bağlı)" },
+                    { label: "Ambalaj Seçenekleri", value: "15 kg Plastik Kova" },
+                    { label: "Uygulama Alanı", value: "Temel, Perde Duvar, Teras ve Eğimli Çatı Yüzeyleri (Membran Altı)" }
+                ]
+            },
+            {
+                id: 19,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "BTM Bitüself Kendinden Yapışkanlı Su Yalıtım Bandı (Kiremit)",
+                shortDesc: "Çatı dereleri, baca dipleri, parapet ve ek yerlerinde ısıtmaya gerek kalmadan pratik sızdırmazlık sağlayan kendinden yapışkanlı bitümlü bant.",
+                fullDesc: "Üst yüzeyi UV ışınlarına ve dış hava koşullarına dayanıklı kiremit rengi metalik folyo ile kaplı, alt yüzeyi ise yüksek yapışma gücüne sahip elastomerik bitümlü su yalıtım bandıdır. Şalumo veya ısıtıcı gerektirmeden soğuk uygulamalı olarak yapıştırılır; çatı birleşim detaylarında ve onarım işlerinde hızlı, eksiz ve uzun ömürlü sızdırmazlık sağlar.",
+                image: "img/ürünler/bitübantk.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Kendinden Yapışkanlı Bitümlü Su Yalıtım Bandı (Soğuk Uygulamalı)" },
+                    { label: "Üst Yüzey Kaplaması", value: "UV Dayanımlı Kiremit (Terracotta) Metalik Folyo" },
+                    { label: "En Seçenekleri", value: "10 cm, 15 cm, 20 cm, 30 cm, 60 cm" },
+                    { label: "Rulo Uzunluğu", value: "10 metre" },
+                    { label: "Uygulama Alanı", value: "Çatı Dereleri, Baca Dipleri, Parapetler, Havalandırma Kanalları ve Çatlak Onarımları" }
+                ]
+            },
+            {
+                id: 20,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "BTM Bitüself Star Alüminyum Folyolu Yalıtım Band",
+                shortDesc: "Çatı, baca, oluk, pencere kenarları ve araç kasalarında ısıtmaya gerek kalmadan pratik sızdırmazlık sağlayan alüminyum folyolu yalıtım bandı.",
+                fullDesc: "Üst yüzeyi UV ışınlarına dayanıklı alüminyum folyo ile güçlendirilmiş, alt yüzeyi yüksek yapışma gücüne sahip çok amaçlı kendinden yapışkanlı su yalıtım bandıdır. Şalumo veya ısıtıcı gerektirmeden soğuk uygulamalı olarak yapıştırılır; zaman ve işçilik tasarrufu sağlarken çatlak ve birleşim yerlerinde uzun ömürlü koruma sunar.",
+                image: "img/ürünler/bitübant.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Çok Amaçlı, Kendinden Yapışkanlı Su Yalıtım Bandı (Soğuk Uygulamalı)" },
+                    { label: "Üst Yüzey Kaplaması", value: "UV Dayanımlı Alüminyum Folyo" },
+                    { label: "Rulo Uzunluğu", value: "10 metre" },
+                    { label: "En Seçenekleri", value: "10 cm, 15 cm, 20 cm, 30 cm, 60 cm" },
+                    { label: "Uygulama Alanı", value: "Çatı, Baca, Oluk, Dere, Duvar Dipleri, Pencere/Kapı Kenarları, Konteyner ve Karavan/Tekne Onarımları" }
+                ]
+            },
+             {
+                id: 21,
+                category: "su",
+                categoryLabel: "Su Yalıtımı",
+                title: "Mapei Lamposilex Hızlı Priz Alan Su Tıkama Harcı",
+                shortDesc: "Aktif ve basınçlı su sızıntılarını saniyeler içinde durduran, ultra hızlı priz alan hidrolik bağlayıcılı tıkaç harcı.",
+                fullDesc: "Aktif ve basınçlı su sızıntılarını saniyeler içinde durduran, ultra hızlı priz alan hidrolik bağlayıcılı tıkaç harcı.",
+                image: "img/ürünler/lamposilex.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Ultra Hızlı Priz Alan Hidrolik Bağlayıcı (Klorür İçermez)" },
+                    { label: "Priz Alma Süresi", value: "~ 1,5 dakika (20°C'de)" },
+                    { label: "Sarfiyat", value: "~ 1,8 kg/dm³ (Boşluk hacmine göre)" },
+                    { label: "Ambalaj Seçenekleri", value: "5 kg Plastik Kova" },
+                    { label: "Uygulama Alanı", value: "Bodrum, Perde Duvar, Tünel, Asansör Çukuru, Su Deposu ve Aktif Su Sızıntısı Olan Çatlaklar" }
+                ]
+            },
+             {
+                id: 22,
+                category: "yapi",
+                categoryLabel: "Yapı Kimyasalları / Köpük & Mastikler",
+                title: "Soma Fix S811 Çok Amaçlı Poliüretan Köpük",
+                shortDesc: "Kapı ve pencere kasalarının montajında, boşluk ve çatlakların doldurulmasında kullanılan yüksek verimli poliüretan köpük.",
+                fullDesc: "Hava nemi ile kürleşen, tek bileşenli ve yüksek genleşme kapasitesine sahip çok amaçlı poliüretan montaj köpüğüdür. Kendi uygulama pipeti sayesinde tabanca gerektirmeden pratik şekilde uygulanır; mükemmel ısı ve ses izolasyonu sağlarken ahşap, beton, tuğla, metal ve PVC yüzeylere güçlü bir şekilde yapışır.",
+                image: "img/ürünler/somafix.jpg",
+                specs: [
+                    { label: "Ürün Tipi", value: "Tek Bileşenli, Pipetli Poliüretan Montaj Köpüğü" },
+                    { label: "Ürün Kodu", value: "S811" },
+                    { label: "Verim (Genleşme)", value: "50 Litreye kadar (Ortam sıcaklığı ve neme bağlı)" },
+                    { label: "Uygulama Şekli", value: "Kendi Uygulama Pipeti ile (Tabancasız / El Tipi)" },
+                    { label: "Kesilebilirlik Süresi", value: "~ 30 - 45 dakika (Tam kuruma 24 saat)" },
+                    { label: "Uygulama Alanı", value: "Kapı ve Pencere Kasası Montajı, Tesisat Boru Boşlukları, Çatı ve Duvar İzolasyon Boşlukları" }
+                ]
+            },
+             {
+                id: 23,
+                category: "yapi",
+                categoryLabel: "Yapı Kimyasalları / Köpük & Mastikler",
+                title: "Selsil B1 Yangına Dayanıklı Poliüretan Köpük",
+                shortDesc: "Yangına karşı 4 saate kadar dayanım sağlayan, duman ve gaz geçişini engelleyen B1 sınıfı kendiliğinden sönen montaj köpüğü.",
+                fullDesc: "Yangın güvenliği gerektiren yapı elemanlarının montajı ve boşluklarının doldurulması için geliştirilmiş, tek bileşenli, B1 sınıfı yangına dayanıklı poliüretan köpüktür. Yangına karşı 4 saate kadar direnç gösterir; duman ve zehirli gaz geçişine karşı mükemmel yalıtım sağlarken alev kaynağı uzaklaştığında kendiliğinden sönme özelliğine sahiptir.",
+                image: "img/ürünler/polkopuk.png",
+                specs: [
+                    { label: "Ürün Tipi", value: "B1 Sınıfı Yangına Dayanıklı Poliüretan Köpük (Tabancalı)" },
+                    { label: "Yangın Dayanımı", value: "4 Saate Kadar (DIN 4102-1 B1 Sınıfı)" },
+                    { label: "Sızdırmazlık", value: "Duman ve Gaza Karşı Yüksek Yalıtım" },
+                    { label: "Yanma Davranışı", value: "Kendiliğinden Sönme Özelliği" },
+                    { label: "Uygulama Şekli", value: "Köpük Tabancası ile" },
+                    { label: "Uygulama Alanı", value: "Yangın Kapısı ve Pencere Kasası Montajı, Elektrik Tesisat Geçişleri, Bölme Duvar ve Tavan Birleşim Boşlukları" }
+                ]
+            },
+             {
+                id: 24,
+                category: "isi",
+                categoryLabel: "Isı Yalıtımı",
+                title: "Hafif yapısı, kolay uygulanabilirliği ve ekonomik maliyeti ile dış cephe mantolama ve ara bölme duvarlarda kullanılan ısı yalıtım levhası.",
+                shortDesc: "Hafif yapısı, kolay uygulanabilirliği ve ekonomik maliyeti ile dış cephe mantolama ve ara bölme duvarlarda kullanılan ısı yalıtım levhası.",
+                fullDesc: "Polistiren taneciklerinin şişirilip kalıplanmasıyla üretilen, kapalı gözenekli yapıya sahip termoplastik ısı yalıtım levhasıdır. Hafif olması sayesinde bina cephesine ek yük bindirmez, kolay kesilip uygulanabilir ve ömrü boyunca ısı yalıtım performansını koruyarak yüksek enerji tasarrufu sağlar.",
+                image: "img/ürünler/eps.jpg",
+                specs: [
+                    { label: "Isı İletkenlik (λ)", value: "0,035 - 0,040 W/mK" },
+                    { label: "Yangın Tepki Sınıfı", value: "E Sınıfı (Zor Alevlenici - TS EN 13501-1)" },
+                    { label: "Yoğunluk Seçenekleri", value: "16 kg/m³ - 30 kg/m³ (16 - 30 Dansite)" },
+                    { label: "Plaka Ebatları", value: "50 cm x 100 cm" },
+                    { label: "Kalınlık Seçenekleri", value: "3 cm, 4 cm, 5 cm, 6 cm, 8 cm, 10 cm" },
+                    { label: "Uygulama Alanı", value: "Dış Cephe Mantolama, İç Cephe Yalıtımı, İki Duvar Arası ve Çatı Arası Yalıtım" }
+                ]
+            },
+             {
+                id: 25,
+                category: "isi",
+                categoryLabel: "Isı Yalıtımı",
+                title: "Dış Cephe Taşyünü Mantolama Levhası",
+                shortDesc: "A1 sınıfı yanmaz, yüksek ısı ve ses yalıtımı sağlayan mineral yün dış cephe mantolama levhası.",
+                fullDesc: "Bazalt taşının yüksek sıcaklıklarda ergitilerek elyaf haline getirilmesiyle üretilen dış cephe taşyünü levhalar; mükemmel ısı yalıtımının yanı sıra üstün akustik konfor ve A1 sınıfı tam yangın güvenliği sunar. Nefes alan yapısı sayesinde binalarda nem ve küf oluşumunu engeller.",
+                image: "img/ürünler/tasyünü.jpg",
+                specs: [
+                    { label: "Isı İletkenlik (λ)", value: "0,035 - 0,038 W/mK" },
+                    { label: "Yangın Tepki Sınıfı", value: "A1 (Hiç Yanmaz)" },
+                    { label: "Yoğunluk", value: "120 - 150 kg/m" },
+                    { label: "Plaka Ebatları", value: "60 cm x 120 cm" },
+                    { label: "Kalınlık Seçenekleri", value: "3 cm, 4 cm, 5 cm, 8 cm, 10 cm" },
+                    { label: "Uygulama Alanı", value: "Dış Cephe Mantolama, Giydirme Cephe ve Ara Bölme Duvarlar" }
+                ]
+            },
+             
+        ];
+
+        // 1. HERO SLIDER KONTROL MEKANİZMASI
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slide-dot');
+        const prevBtn = document.getElementById('prev-slide');
+        const nextBtn = document.getElementById('next-slide');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            if (!slides.length) return;
+            if (index >= slides.length) currentSlide = 0;
+            else if (index < 0) currentSlide = slides.length - 1;
+            else currentSlide = index;
+
+            slides.forEach((slide, i) => {
+                if (i === currentSlide) {
+                    slide.classList.remove('inactive');
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                    slide.classList.add('inactive');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.classList.remove('w-2.5', 'bg-white/40');
+                    dot.classList.add('w-8', 'bg-brand-amber');
+                } else {
+                    dot.classList.remove('w-8', 'bg-brand-amber');
+                    dot.classList.add('w-2.5', 'bg-white/40');
+                }
+            });
+        }
+
+        function startSliderAutoplay() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 6000);
+        }
+
+        if (prevBtn && nextBtn) {
+            prevBtn.addEventListener('click', () => {
+                showSlide(currentSlide - 1);
+                startSliderAutoplay();
+            });
+            nextBtn.addEventListener('click', () => {
+                showSlide(currentSlide + 1);
+                startSliderAutoplay();
+            });
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const target = parseInt(dot.getAttribute('data-target'), 10);
+                showSlide(target);
+                startSliderAutoplay();
+            });
+        });
+
+        const heroSection = document.getElementById('anasayfa');
+        let touchStartX = 0;
+        if (heroSection) {
+            heroSection.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            heroSection.addEventListener('touchend', e => {
+                const touchEndX = e.changedTouches[0].screenX;
+                if (touchStartX - touchEndX > 50) {
+                    showSlide(currentSlide + 1);
+                    startSliderAutoplay();
+                } else if (touchEndX - touchStartX > 50) {
+                    showSlide(currentSlide - 1);
+                    startSliderAutoplay();
+                }
+            }, { passive: true });
+        }
+
+        startSliderAutoplay();
+
+        // 2. ÜRÜN KARTLARINI OLUŞTURMA VE FİLTRELEME
+        const productsGrid = document.getElementById('products-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderProducts(category = 'all') {
+            if (!productsGrid) return;
+            const filtered = category === 'all' 
+                ? productsData 
+                : productsData.filter(item => item.category === category);
+
+            productsGrid.innerHTML = filtered.map(product => `
+                <article class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 bg-slate-100 overflow-hidden">
+                            <img src="${product.image}" 
+                                 onerror="this.src='https://placehold.co/600x400/0F172A/F59E0B?text=${encodeURIComponent(product.categoryLabel)}'"
+                                 alt="${product.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-brand-amber text-[11px] font-bold px-3 py-1 rounded-lg">
+                                ${product.categoryLabel}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-heading font-bold text-brand-navy text-base leading-snug group-hover:text-brand-orange transition-colors line-clamp-2">
+                                ${product.title}
+                            </h3>
+                            <p class="text-slate-500 text-xs sm:text-sm leading-relaxed mt-2.5 line-clamp-3">
+                                ${product.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button type="button" 
+                                onclick="openProductModal(${product.id})"
+                                class="w-full inline-flex items-center justify-center gap-2 bg-brand-light hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-200 hover:border-brand-navy font-semibold text-sm py-3 px-4 rounded-xl transition-all">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            <span>Ürünü İncele</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-brand-navy', 'text-white', 'shadow-md');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.add('active', 'bg-brand-navy', 'text-white', 'shadow-md');
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+
+                const selectedCategory = btn.getAttribute('data-category');
+                renderProducts(selectedCategory);
+            });
+        });
+
+        renderProducts('all');
+
+        // 3. ÜRÜN İNCELEME MODALI VE WHATSAPP YÖNLENDİRME
+        const modal = document.getElementById('product-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalPanel = document.getElementById('modal-panel');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function openProductModal(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modal-product-img').src = product.image;
+            document.getElementById('modal-product-img').alt = product.title;
+            document.getElementById('modal-product-badge').textContent = product.categoryLabel;
+            document.getElementById('modal-product-title').textContent = product.title;
+            document.getElementById('modal-product-desc').textContent = product.fullDesc;
+
+            const specsList = document.getElementById('modal-specs-list');
+            specsList.innerHTML = product.specs.map(spec => `
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center px-4 py-2.5 text-xs sm:text-sm gap-1">
+                    <span class="font-semibold text-slate-600">${spec.label}</span>
+                    <span class="font-bold text-brand-navy sm:text-right">${spec.value}</span>
+                </div>
+            `).join('');
+
+            const waText = `Merhaba Talat Yalıtım, "${product.title}" (${product.categoryLabel}) ürününüz hakkında teknik detay ve güncel fiyat bilgisi almak istiyorum.`;
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+            document.getElementById('modal-whatsapp-btn').href = waUrl;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            requestAnimationFrame(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalPanel.classList.remove('opacity-0', 'scale-95');
+                modalPanel.classList.add('opacity-100', 'scale-100');
+            });
+        }
+
+        function closeProductModal() {
+            modalBackdrop.classList.add('opacity-0');
+            modalPanel.classList.remove('opacity-100', 'scale-100');
+            modalPanel.classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 250);
+        }
+
+        if (closeModalBtn) closeModalBtn.addEventListener('click', closeProductModal);
+        if (modalBackdrop) modalBackdrop.addEventListener('click', closeProductModal);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                closeProductModal();
+            }
+        });
+
+        // 4. MOBİL MENÜ AÇ/KAPA & AKTİF MENÜ TAKİBİ
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function closeMobileMenu() {
+            if (!mobileMenu || !mobileMenuIcon) return;
+            mobileMenu.classList.add('hidden');
+            mobileMenuIcon.classList.remove('fa-xmark');
+            mobileMenuIcon.classList.add('fa-bars');
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenuIcon.classList.remove('fa-bars');
+                    mobileMenuIcon.classList.add('fa-xmark');
+                } else {
+                    closeMobileMenu();
+                }
+            });
+        }
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        const sections = document.querySelectorAll('#main-home-view section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            const appView = document.getElementById('applications-view');
+            if (appView && !appView.classList.contains('hidden')) return;
+
+            let currentSectionId = '';
+            const scrollY = window.scrollY + 140;
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                if (scrollY >= top && scrollY < top + height) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-brand-orange', 'bg-orange-50/70', 'font-semibold');
+                link.classList.add('text-slate-700', 'font-medium');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('text-brand-orange', 'bg-orange-50/70', 'font-semibold');
+                    link.classList.remove('text-slate-700', 'font-medium');
+                }
+            });
+        });
+
+        // 5. İLETİŞİM FORMU -> WHATSAPP MESAJ OLUŞTURUCU
+        const contactForm = document.getElementById('whatsapp-contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', e => {
+                e.preventDefault();
+                const name = document.getElementById('customer-name').value.trim();
+                const phone = document.getElementById('customer-phone').value.trim();
+                const service = document.getElementById('service-type').value;
+                const area = document.getElementById('project-area').value.trim();
+                const message = document.getElementById('customer-message').value.trim();
+
+                const fullText = 
+                    `Merhaba Talat Yalıtım,\n` +
+                    `*Ad Soyad:* ${name}\n` +
+                    `*Telefon:* ${phone}\n` +
+                    `*Hizmet / Ürün Alanı:* ${service}\n` +
+                    (area ? `*Alan / Konum:* ${area}\n` : '') +
+                    `*Talep Detayı:* ${message}`;
+
+                const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullText)}`;
+                
+                if (formFeedback) formFeedback.classList.remove('hidden');
+                setTimeout(() => {
+                    window.open(whatsappLink, '_blank', 'noopener,noreferrer');
+                }, 400);
+            });
+        }
+
+        // 6. UYGULAMALARIMIZ SAYFASI YÖNETİMİ
+        
+        const applicationsData = [
+            {
+                id: 1,
+                title: "Temel Su Yalıtım Uygulaması",
+                category: "temel",
+                categoryLabel: "Temel & Perde Su Yalıtımı",
+                images: [
+                    "img/uygulamalar/Cati_Detaylari_Giderler/cati1.jpeg",
+                    
+                ],
+                description: "Polimer bitümlü membran uygulaması ile zemin nemi ve yeraltı sularına karşı tam koruma, yapı ömrünü uzatan yalıtım çözümü."
+            },
+            {
+                id: 2,
+                title: "Çatı ve Teras Su Yalıtımı Uygulaması",
+                category: "cati",
+                categoryLabel: "Çatı & Teras İzolasyon",
+                images: [
+                    "img/uygulamalar/Cati_Detaylari_Giderler/q.jpeg",
+                    "img/uygulamalar/Cati_Detaylari_Giderler/7.jpeg",
+                    "img/uygulamalar/Cati_Detaylari_Giderler/27.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/5.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/12.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/2.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/32.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/41.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/46.jpeg",
+
+                     
+                ],
+                description: "Polimer bitümlü membran uygulaması ile yağmur, kar ve birikinti sularına karşı tam sızdırmazlık sağlayan yalıtım çözümü"
+                
+            },
+            {
+                id: 3,
+                title: "Perde ve Bodrum Duvarı Su Yalıtımı",
+                category: "temel",
+                categoryLabel: "Temel & Perde Su Yalıtımı",
+                images: [
+                    "img/uygulamalar/Cati_Detaylari_Giderler/38.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/45.jpeg",
+                   
+                ],
+                description: "Düşey toprak temaslı yüzeylere bitümlü membran uygulanarak nem, rutubet ve yeraltı suyu sızıntılarına karşı koruma sağlayan yalıtım uygulaması."
+            },
+            {
+                id: 4,
+                title: "Kaide ve Zemin XPS Isı Yalıtımı",
+                category: "isi",
+                categoryLabel: "Isı Yalıtımı",
+                images: [
+                    "img/uygulamalar/Cati_Detaylari_Giderler/8.jpeg",
+                      "img/uygulamalar/Cati_Detaylari_Giderler/Genel_Cati_Uygulamalari/67.jpeg"
+                ],
+                description: "Zemin ve kaide yüzeylerinde XPS yalıtım levhaları ile ısı kayıplarını ve nem geçişini önlemeye yönelik uygulama."
+            },
+             {
+                id: 5,
+                title: "Çatı ve Baca Çıkışı Su Yalıtımı",
+                category: "cati",
+                categoryLabel: "Çatı & Teras İzolasyon",
+                images: [
+                    "img/uygulamalar/Cati_Detaylari_Giderler/11,.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/33.jpeg",
+                    
+                ],
+                description: "Bitümlü membran uygulaması ve baca/havalandırma borusu birleşim noktalarında sızdırmazlık detayı ile su geçişine karşı tam koruma."
+            },
+            {
+                id: 6,
+                title: "Teras ve Parapet Su Yalıtımı Uygulaması",
+                category: "cati",
+                categoryLabel: "Çatı & Teras İzolasyon",
+                images: [
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/25.jpeg",
+                    "img/uygulamalar/Cati_Detaylari_Giderler/a.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/1.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/14.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/c.jpeg",
+                    
+                    
+                ],
+                description: "Teras alanı, parapet duvarları ve kaide birleşimlerinde bitümlü membran ve arduvazlı kaplama ile yağmur ve birikinti suyuna karşı tam sızdırmazlık"
+            },
+            {
+                id: 7,
+                title: "Sentetik Membran Sıcak Hava Kaynağı",
+                category: "cati",
+                categoryLabel: "Çatı & Teras İzolasyon",
+                images: [
+                    "img/uygulamalar/Cati_Detaylari_Giderler/w.jpeg",
+                     "img/uygulamalar/Cati_Detaylari_Giderler/s.jpeg",
+                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/67.jpeg",
+                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/68.jpeg",
+                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/69.jpeg",
+
+                    
+                ],
+                description: "Çatı ve teras yüzeylerinde PVC/TPO membran ek yerlerinin sıcak hava kaynak robotu ile birleştirilmesiyle kesintisiz ve dayanıklı su sızdırmazlığı."
+            },
+            {
+                id: 8,
+                title: "Teras ve Çatı XPS Isı Yalıtımı",
+                category: "isi",
+                categoryLabel: "Isı Yalıtımı",
+                images: [
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/3.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/4.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/13.jpeg",
+                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/20.jpeg",
+                      "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/23.jpeg"
+
+                ],
+                description: "Teras ve çatı yüzeylerinde XPS levhalar ile ısı kayıplarını azaltan, enerji tasarrufu ve yalıtım katmanı koruması sağlayan uygulama."
+            },
+            {
+                id: 9,
+                title: "Arduvazlı Membran Çatı Su Yalıtımı",
+                category: "cati",
+                categoryLabel: "Çatı & Teras İzolasyon",
+                images: [
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/66.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/16.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/60.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/61.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/62.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/65.jpeg",
+
+
+
+                   
+                ],
+                description: "Geniş çatı ve teras yüzeylerinde arduvaz kaplı bitümlü membran ile UV dayanımlı ve tam sızdırmaz su yalıtımı uygulaması."
+            },
+            {
+                id: 10,
+                title: "Temel Bohçalama Su Yalıtımı",
+                category: "temel",
+                categoryLabel: "Temel & Perde Su Yalıtımı",
+                images: [
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/36.jpeg",
+                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/58.jpeg",
+                      "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/59.jpeg"
+                ],
+                description: "Temel ve asansör kuyusu yüzeylerinde bitümlü membran bohçalama uygulaması ile yeraltı suyu ve nem sızıntılarına karşı tam koruma."
+            },
+            {
+                id: 11,
+                title: "Kolon Ayağı ve Kaide Su Yalıtım",
+                category: "temel",
+                categoryLabel: "Temel & Perde Su Yalıtımı",
+                images: [
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/img43.jpeg"
+                ],
+                description: "Çelik kolon kaidesi ve birleşim noktalarında bitümlü membran bohçalama detayı ile su sızıntılarına karşı sızdırmazlık uygulaması"
+            },
+            {                                                                                      
+                id: 12,
+                title: "Perde Duvar Isı Yalıtımı Uygulaması",
+                category: "isi",
+                categoryLabel: "Isı & Su Yalıtımı",
+                images: [
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/44.jpeg",
+                    
+                ],
+                description: "u yalıtımı uygulanmış perde duvar yüzeylerine ısı yalıtım levhalarının montajı ile ısı kayıplarını ve nem geçişini önleyen uygulama."
+            },
+            {
+                id: 13,
+                title: "Temel ve Perde Drenaj Levhası Uygulaması",
+                category: "temel",
+                categoryLabel: "Temel & Perde Su Yalıtımı",
+                images: [
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/47.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/48.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/49.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/50.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/51.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/52.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/54.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/64.jpeg",
+                ],
+                description: "Temel ve perde duvar yalıtımını toprak basıncı ve yeraltı nemine karşı koruyan drenaj levhası uygulaması."
+            },
+            
+            {
+                id: 15,
+                title: "Kubbe ve Etek Birleşimi Su Yalıtımı",
+                category: "cati",
+                categoryLabel: "Çatı & Teras İzolasyon",
+                images: [
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/55.jpeg",
+                    "img/uygulamalar/Cati_Detaylari_Giderler/Kubbe_Izolasyonu/17.jpeg",
+                    "img/uygulamalar/Cati_Detaylari_Giderler/Kubbe_Izolasyonu/19.jpeg",
+                    "img/uygulamalar/Cati_Detaylari_Giderler/Kubbe_Izolasyonu/21.jpeg",
+                    "img/uygulamalar/Cati_Detaylari_Giderler/Kubbe_Izolasyonu/34.jpeg"
+
+                ],
+                description: "Kubbe kaplamaları ve çatı membranı birleşim hatlarında yapılan sızdırmazlık ve ek yeri yalıtım uygulaması."
+            },
+            {
+                id: 16,
+                title: "Çatı ve Duvar Birleşimi Su Yalıtımı",
+                category: "cati",
+                categoryLabel: "Çatı & Teras İzolasyonÇatı & Teras İzolasyon",
+                images: [
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/56.jpeg" 
+                ],
+                description: "Metal çatı panelleri ile duvar birleşim hatlarında arduvazlı membran ve profil detayı ile yağmur suyu sızıntılarına karşı tam sızdırmazlık."
+            },
+            
+
+        ];
+
+        let currentAppGallery = [];
+        let currentAppPhotoIndex = 0;
+
+        const appModal = document.getElementById("app-gallery-modal");
+        const appModalBackdrop = document.getElementById("app-modal-backdrop");
+        const closeAppModalBtn = document.getElementById("close-app-modal-btn");
+        const appModalImg = document.getElementById("app-modal-img");
+        const appPrevImgBtn = document.getElementById("app-prev-img-btn");
+        const appNextImgBtn = document.getElementById("app-next-img-btn");
+        const appPhotoCounter = document.getElementById("app-photo-counter");
+        const appPhotoDots = document.getElementById("app-photo-dots");
+        const appCarouselStage = document.getElementById("app-carousel-stage");
+
+        function updateAppPhotoView() {
+            if (!currentAppGallery.length || !appModalImg) return;
+
+            appModalImg.style.opacity = "0.35";
+            appModalImg.src = currentAppGallery[currentAppPhotoIndex];
+            appModalImg.onload = () => {
+                appModalImg.style.opacity = "1";
+            };
+
+            const hasMultiple = currentAppGallery.length > 1;
+            appPrevImgBtn.classList.toggle("hidden", !hasMultiple);
+            appNextImgBtn.classList.toggle("hidden", !hasMultiple);
+            appPhotoCounter.classList.toggle("hidden", !hasMultiple);
+            appPhotoDots.classList.toggle("hidden", !hasMultiple);
+
+            if (hasMultiple) {
+                appPhotoCounter.textContent = `${currentAppPhotoIndex + 1} / ${currentAppGallery.length}`;
+                appPhotoDots.innerHTML = currentAppGallery.map((_, idx) => `
+                    <button type="button" onclick="goToAppPhoto(${idx})" aria-label="Fotoğraf ${idx + 1}"
+                            class="h-2 rounded-full transition-all ${idx === currentAppPhotoIndex ? "w-6 bg-brand-amber" : "w-2 bg-white/50 hover:bg-white/80"}"></button>
+                `).join("");
+            }
+        }
+
+        function goToAppPhoto(index) {
+            if (!currentAppGallery.length) return;
+            if (index >= currentAppGallery.length) currentAppPhotoIndex = 0;
+            else if (index < 0) currentAppPhotoIndex = currentAppGallery.length - 1;
+            else currentAppPhotoIndex = index;
+            updateAppPhotoView();
+        }
+
+        function openAppGalleryModal(appId) {
+            const app = applicationsData.find(item => item.id === appId);
+            if (!app || !appModal) return;
+
+            currentAppGallery = app.images && app.images.length ? app.images : [];
+            currentAppPhotoIndex = 0;
+
+            document.getElementById("app-modal-badge").textContent = app.categoryLabel;
+            document.getElementById("app-modal-title").textContent = app.title;
+            document.getElementById("app-modal-desc").textContent = app.description;
+            appModalImg.alt = app.title;
+
+            const waText = encodeURIComponent(`Merhaba Talat Yalıtım, "${app.title}" (${app.categoryLabel}) uygulaması hakkında bilgi almak istiyorum.`);
+            document.getElementById("app-modal-whatsapp-btn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+            updateAppPhotoView();
+            appModal.classList.remove("hidden");
+            appModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeAppGalleryModal() {
+            if (!appModal) return;
+            appModal.classList.add("hidden");
+            appModal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        if (appPrevImgBtn) appPrevImgBtn.addEventListener("click", (e) => { e.stopPropagation(); goToAppPhoto(currentAppPhotoIndex - 1); });
+        if (appNextImgBtn) appNextImgBtn.addEventListener("click", (e) => { e.stopPropagation(); goToAppPhoto(currentAppPhotoIndex + 1); });
+        if (closeAppModalBtn) closeAppModalBtn.addEventListener("click", closeAppGalleryModal);
+        if (appModalBackdrop) appModalBackdrop.addEventListener("click", closeAppGalleryModal);
+
+        // Mobilde parmakla kaydırma (swipe) ve klavye okları
+        let appTouchStartX = 0;
+        if (appCarouselStage) {
+            appCarouselStage.addEventListener("touchstart", (e) => {
+                appTouchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            appCarouselStage.addEventListener("touchend", (e) => {
+                const diff = appTouchStartX - e.changedTouches[0].screenX;
+                if (diff > 45) goToAppPhoto(currentAppPhotoIndex + 1);
+                else if (diff < -45) goToAppPhoto(currentAppPhotoIndex - 1);
+            }, { passive: true });
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (!appModal || appModal.classList.contains("hidden")) return;
+            if (e.key === "Escape") closeAppGalleryModal();
+            else if (e.key === "ArrowRight") goToAppPhoto(currentAppPhotoIndex + 1);
+            else if (e.key === "ArrowLeft") goToAppPhoto(currentAppPhotoIndex - 1);
+        });
+
+        function renderApplications(filter = "all") {
+            const grid = document.getElementById("applications-grid");
+            if (!grid) return;
+
+            const filtered = filter === "all"
+                ? applicationsData
+                : applicationsData.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(app => {
+                const coverImg = (app.images && app.images[0]) || "";
+                const photoCount = app.images ? app.images.length : 0;
+                const waText = encodeURIComponent(`Merhaba Talat Yalıtım, "${app.title}" (${app.categoryLabel}) uygulaması hakkında bilgi almak istiyorum.`);
+
+                return `
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div onclick="openAppGalleryModal(${app.id})" title="Büyütmek ve diğer fotoğrafları görmek için tıklayın"
+                                 class="relative h-56 bg-slate-200 overflow-hidden cursor-pointer group">
+                                <img src="${coverImg}" alt="${app.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 bg-brand-navy/90 text-brand-amber text-xs font-bold px-3 py-1 rounded-lg">
+                                    ${app.categoryLabel}
+                                </span>
+                                ${photoCount > 1 ? `
+                                    <span class="absolute top-3 right-3 bg-black/70 text-white text-xs font-semibold px-2.5 py-1 rounded-lg backdrop-blur-sm">
+                                        <i class="fa-regular fa-images mr-1"></i>${photoCount} Fotoğraf
+                                    </span>
+                                ` : ""}
+                                <span class="absolute bottom-3 right-3 bg-white/90 text-brand-navy text-xs font-semibold px-3 py-1.5 rounded-lg shadow opacity-95 group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                                    <i class="fa-solid fa-expand mr-1"></i>Büyüt
+                                </span>
+                            </div>
+                            <div onclick="openAppGalleryModal(${app.id})" class="p-6 cursor-pointer">
+                                <h3 class="font-heading text-lg font-bold text-brand-navy mb-2 hover:text-brand-orange transition-colors">${app.title}</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">${app.description}</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6">
+                            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm font-semibold py-3 px-4 rounded-xl transition-all">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Bu Uygulama İçin Bilgi Al</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        
+
+       
+        }
+
+        function showApplicationsView(e) {
+            if (e) e.preventDefault();
+            closeMobileMenu();
+            const homeView = document.getElementById("main-home-view");
+            const appView = document.getElementById("applications-view");
+            if (homeView) homeView.classList.add("hidden");
+            if (appView) appView.classList.remove("hidden");
+
+            navLinks.forEach(link => {
+                link.classList.remove("text-brand-orange", "bg-orange-50/70", "font-semibold");
+                link.classList.add("text-slate-700", "font-medium");
+                if (link.getAttribute("href") === "#uygulamalarimiz") {
+                    link.classList.add("text-brand-orange", "bg-orange-50/70", "font-semibold");
+                    link.classList.remove("text-slate-700", "font-medium");
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            renderApplications("all");
+        }
+
+        function showHomeView(e, sectionId = null) {
+            if (e) e.preventDefault();
+            closeMobileMenu();
+            const homeView = document.getElementById("main-home-view");
+            const appView = document.getElementById("applications-view");
+            if (appView) appView.classList.add("hidden");
+            if (homeView) homeView.classList.remove("hidden");
+
+            if (sectionId) {
+                setTimeout(() => {
+                    const target = document.getElementById(sectionId);
+                    if (target) target.scrollIntoView({ behavior: "smooth" });
+                }, 50);
+            } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        document.querySelectorAll(".app-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".app-filter-btn").forEach(b => {
+                    b.classList.remove("active", "bg-brand-navy", "text-white");
+                    b.classList.add("bg-white", "text-slate-600", "border", "border-slate-200");
+                });
+                btn.classList.add("active", "bg-brand-navy", "text-white");
+                btn.classList.remove("bg-white", "text-slate-600", "border", "border-slate-200");
+                renderApplications(btn.dataset.category);
+            });
+        });
+
+        renderApplications("all");
+    </script>
+</body>
+</html>
