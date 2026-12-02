@@ -46,6 +46,16 @@
     </script>
 
     <style>
+        /* Temel Fallback ve Sıfırlama */
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #F8FAFC;
+            color: #1E293B;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+
         /* Özel Kaydırma Çubuğu ve Geçiş Efektleri */
         ::-webkit-scrollbar {
             width: 8px;
@@ -113,14 +123,12 @@
             <div class="flex items-center space-x-6">
                 <span class="flex items-center gap-2">
                     <i class="fa-solid fa-location-dot text-brand-amber"></i>
-                    Sanayi Mah. Yalıtım Bulvarı No: 42, Seyhan / Adana
+                    Yeni Mah. 6225 Sk. No:24 Sarıçam / Adana
                 </span>
-                <div class="flex items-center space-x-6">
-                <span class="flex items-center gap-2">
-                
-                    <i>Yanıltımıyoruz , Yalıtıyoruz</i>
+                <span class="text-slate-600">|</span>
+                <span class="flex items-center gap-2 text-brand-amber font-medium">
+                    <i>Yanıltmıyoruz, Yalıtıyoruz</i>
                 </span>
-                
             </div>
             <div class="flex items-center space-x-5">
                 <a href="tel:+905403511066" class="hover:text-white transition-colors flex items-center gap-1.5">
@@ -128,7 +136,7 @@
                     +90 (540) 351 10 66
                 </a>
                 <span class="text-slate-600">|</span>
-                <a href="mailto:info@talatyalitim.com.tr" class="hover:text-white transition-colors flex items-center gap-1.5">
+                <a href="mailto:qazi.bektas@gmail.com" class="hover:text-white transition-colors flex items-center gap-1.5">
                     <i class="fa-solid fa-envelope text-brand-amber"></i>
                     qazi.bektas@gmail.com
                 </a>
@@ -144,7 +152,9 @@
                 <!-- SOL: KURUMSAL LOGO ALANI -->
                 <a href="#anasayfa" onclick="showHomeView(event, 'anasayfa')" class="flex items-center gap-3 group focus:outline-none" id="brand-logo-container">
                     <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-navy to-brand-slate flex items-center justify-center shadow-md group-hover:shadow-lg transition-all border border-slate-700/30 relative overflow-hidden">
-                        <img src="img/logo.png" alt="Talat Yalıtım Logo" class="w-7 h-7 object-contain">
+                        <img src="img/logo.png" alt="Talat Yalıtım Logo" class="w-7 h-7 object-contain"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg style="display:none;" class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M20 5L34 15V31C34 32.6569 32.6569 34 31 34H9C7.34315 34 6 32.6569 6 31V15L20 5Z" stroke="#F8FAFC" stroke-width="2.5" stroke-linejoin="round"/>
                             <path d="M12 21L20 15L28 21" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M12 27L20 21L28 27" stroke="#EA580C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -492,7 +502,6 @@
                     <button data-category="yapi" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
                         Yapı Kimyasalları & Astarlar
                     </button>
-                    
                 </div>
 
                 <!-- Ürün Kartları Grid Alanı -->
@@ -808,7 +817,7 @@
                                     </div>
                                     <div>
                                         <h4 class="font-semibold text-brand-navy text-sm">Adres</h4>
-                                        <p class="text-slate-600 text-sm mt-1">Yeni Mah. 6225 Sk. No:24 Sarıçam/Adana</p>
+                                        <p class="text-slate-600 text-sm mt-1">Yeni Mah. 6225 Sk. No:24 Sarıçam / Adana</p>
                                     </div>
                                 </div>
 
@@ -818,8 +827,7 @@
                                     </div>
                                     <div>
                                         <h4 class="font-semibold text-brand-navy text-sm">Telefon & Satış Hattı</h4>
-                                        <a href="tel:+905403511066" class="text-slate-600 hover:text-brand-orange text-sm mt-1 block transition-colors">+90 (540) 351 1066</a>
-                                        <a href="tel:+905403511066" class="text-slate-600 hover:text-brand-orange text-sm block transition-colors">+90 (540) 351 1066</a>
+                                        <a href="tel:+905403511066" class="text-slate-600 hover:text-brand-orange text-sm mt-1 block transition-colors">+90 (540) 351 10 66</a>
                                     </div>
                                 </div>
 
@@ -829,7 +837,7 @@
                                     </div>
                                     <div>
                                         <h4 class="font-semibold text-brand-navy text-sm">E-Posta</h4>
-                                        <a href="mailto:info@talatyalitim.com.tr" class="text-slate-600 hover:text-brand-orange text-sm mt-1 block transition-colors">qazi.bektas@gmail.com</a>
+                                        <a href="mailto:qazi.bektas@gmail.com" class="text-slate-600 hover:text-brand-orange text-sm mt-1 block transition-colors">qazi.bektas@gmail.com</a>
                                     </div>
                                 </div>
 
@@ -930,31 +938,31 @@
 
                 <!-- İŞ YERİ KONUMU (ETKİLEŞİMLİ GOOGLE HARİTALAR IFRAME) -->
                 <div class="mt-12">
-    <div class="bg-brand-light p-3 rounded-3xl border border-slate-200/80 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-            <div class="flex items-center gap-2.5">
-                <span class="w-3 h-3 rounded-full bg-brand-orange animate-ping"></span>
-                <span class="font-heading font-bold text-brand-navy text-sm sm:text-base">Talat Yalıtım Merkez Mağaza & Depo Konumu</span>
-            </div>
-            <a href="https://www.google.com/maps?q=36.984048,35.3986585" target="_blank" rel="noopener noreferrer" 
-               class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-orange hover:underline">
-                <i class="fa-solid fa-diamond-turn-right"></i>
-                <span>Google Haritalar'da Yol Tarifi Al</span>
-            </a>
-        </div>
-        <div class="w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border border-slate-200">
-            <iframe 
-                title="Talat Yalıtım İş Yeri Konumu"
-                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1593.5394885442734!2d35.39865854142847!3d36.98404799562103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzbCsDU5JzAyLjYiTiAzNcKwMjMnNTguOSJF!5e0!3m2!1str!2str!4v1795759857365!5m2!1str!2str"
-                class="w-full h-full border-0 block"
-                style="width:100%; height:100%; border:0;"
-                allowfullscreen=""
-                loading="lazy"   
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>""
-        </div>
-    </div>
-</div>
+                    <div class="bg-brand-light p-3 rounded-3xl border border-slate-200/80 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-3 h-3 rounded-full bg-brand-orange animate-ping"></span>
+                                <span class="font-heading font-bold text-brand-navy text-sm sm:text-base">Talat Yalıtım Merkez Mağaza & Depo Konumu</span>
+                            </div>
+                            <a href="https://www.google.com/maps?q=36.984048,35.3986585" target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-orange hover:underline">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>Google Haritalar'da Yol Tarifi Al</span>
+                            </a>
+                        </div>
+                        <div class="w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border border-slate-200">
+                            <iframe 
+                                title="Talat Yalıtım İş Yeri Konumu"
+                                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1593.5394885442734!2d35.39865854142847!3d36.98404799562103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzbCsDU5JzAyLjYiTiAzNcKwMjMnNTguOSJF!5e0!3m2!1str!2str!4v1795759857365!5m2!1str!2str"
+                                class="w-full h-full border-0 block"
+                                style="width:100%; height:100%; border:0;"
+                                allowfullscreen=""
+                                loading="lazy"   
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
 
             </div>
         </section>
@@ -977,13 +985,12 @@
                 </button>
             </div>
 
-            <!-- Her Uygulama Farklı Kategoride Filtrelenir -->
+            <!-- Kategori Filtreleme Butonları -->
             <div class="flex flex-wrap gap-2.5 mb-12" id="application-filters">
                 <button type="button" class="app-filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-navy text-white transition-all" data-category="all">Tümü</button>
-                <button type="button" class="app-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all" data-category="mantolama">Dış Cephe Mantolama</button>
                 <button type="button" class="app-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all" data-category="cati">Çatı & Teras İzolasyon</button>
                 <button type="button" class="app-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all" data-category="temel">Temel & Perde Su Yalıtımı</button>
-                <button type="button" class="app-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all" data-category="ses">Yapı Kimyasalları & Astarlar</button>
+                <button type="button" class="app-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all" data-category="isi">Isı Yalıtımı</button>
             </div>
 
             <!-- Uygulama Kartları -->
@@ -1125,6 +1132,7 @@
             </div>
         </div>
     </div>
+
     <!-- UYGULAMA GALERİ MODALI (INSTAGRAM CAROUSEL MANTIĞI) -->
     <div id="app-gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
         <div id="app-modal-backdrop" class="fixed inset-0 bg-brand-navy/85 backdrop-blur-sm transition-opacity"></div>
@@ -1196,12 +1204,12 @@
                 title: "Mapei Mapelastic Smart",
                 shortDesc: "2 mm'ye kadar çatlak köprüleme özellikli, fırça ve rulo ile kolayca uygulanan çift bileşenli elastik su yalıtım harcı.",
                 fullDesc: "2 mm kalınlığa kadar çatlak köprüleme özelliğine sahip, çift bileşenli, yüksek elastikiyetli çimento esaslı su yalıtım harcıdır. Fırça veya rulo ile kolayca uygulanabilen akıcı kıvamı sayesinde düzensiz yüzeylerde bile eksiz, dayanıklı ve tam sızdırmaz bir koruma katmanı oluşturur.",
-                image: "img/ürünler/mapeismart.jpg",
+                image: "img/urunler/mapeismart.jpg",
                 specs: [
                     { label: "Standart Sınıf", value: "EN 1504-2 (C) (PI-MC-IR) & EN 14891" },
-                    { label: "Çatlak Köpürleme", value: "2 mm'ye kadar (-20°C'de dahi elastik)" },
+                    { label: "Çatlak Köprüleme", value: "2 mm'ye kadar (-20°C'de dahi elastik)" },
                     { label: "Uygulama Kalınlığı", value: "En az 2 mm (2 kat halinde)" },
-                    { label: "Sarfiyat", value: "30 kg Set (20 kg Torba + 10 kg Bidon)" },
+                    { label: "Ambalaj", value: "30 kg Set (20 kg Torba + 10 kg Bidon)" },
                     { label: "Uygulama Alanı", value: "Teras, Balkon, Havuz, Temel, Islak Hacimler" }
                 ]
             },
@@ -1212,12 +1220,12 @@
                 title: "KÖSTER KB-Pur IN 7",
                 shortDesc: "Su ile temas ettiğinde genleşerek beton çatlaklarını kalıcı olarak tıkayan, çift bileşenli poliüretan enjeksiyon reçinesi.",
                 fullDesc: "Çatlakların su yalıtımında kullanılan, düşük viskoziteli ve çift bileşenli poliüretan enjeksiyon reçinesidir. Su ile temas ettiğinde hızla köpürerek hacminin 30 katına kadar genleşir; basınçlı su sızıntılarını anında keser ve betonarme yapılardaki kılcal veya aktif çatlakları kalıcı olarak kapatır.",
-                image: "img/ürünler/köster.webp",
+                image: "img/urunler/köster.webp",
                 specs: [
                     { label: "Ürün Tipi", value: "Çift Bileşenli Poliüretan Enjeksiyon Reçinesi (A + B)" },
                     { label: "Viskozite (25°C)", value: "~ 140 - 180 mPa.s (Düşük viskoziteli, derin nüfuz)" },
                     { label: "Genleşme Oranı", value: "Su ile temasta ~ 1 : 30 hacim artışı" },
-                    { label: "Reaksiyon Süresi: Başlangıç", value: "15 sn / Bitiş ~ 60 sn" },
+                    { label: "Reaksiyon Süresi", value: "Başlangıç 15 sn / Bitiş ~ 60 sn" },
                     { label: "Ambalaj", value: "5,5 kg Set (5 kg A Bileşeni + 0,5 kg B Bileşeni)" },
                     { label: "Uygulama Alanı", value: "Tünel, Metro, Baraj, Temel, Perde Beton ve Asansör Çukuru Çatlakları" }
                 ]
@@ -1229,10 +1237,10 @@
                 title: "Kalekim 3131 Elastikor",
                 shortDesc: "Çatılar, teraslar ve dış cephelerde fırça veya rulo ile uygulanan, UV dayanımlı ve yüksek elastikiyetli sıvı su yalıtım kaplaması.",
                 fullDesc: "Elastomerik reçine esaslı, tek bileşenli ve kullanıma hazır sıvı su yalıtım malzemesidir. UV ışınlarına ve düşük sıcaklıklara yüksek dayanım gösterir; fırça veya rulo ile uygulanarak yüzeyde eksiz, su buharı geçirimli ve çatlak köprüleme kabiliyeti yüksek esnek bir yalıtım tabakası oluşturur.",
-                image: "img/ürünler/kalekim.jpg",
+                image: "img/urunler/kalekim.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Elastomerik Reçine Esaslı Sıvı Su Yalıtımı (Tek Bileşenli)" },
-                    { label: "Sarfiyat:", value: "1,5 kg/m² (1 mm kuru film kalınlığ1 m x 10 ı için)" },
+                    { label: "Sarfiyat", value: "1,5 kg/m² (1 mm kuru film kalınlığı için)" },
                     { label: "Uygulama Kalınlığı", value: "Yatayda 3 kat (1 - 1,5 mm) / Dikeyde 2 kat (0,75 - 1 mm)" },
                     { label: "Sıcaklık Dayanımı", value: "-30°C ile +80°C arası" },
                     { label: "Uygulama Alanı", value: "Eğimli Çatılar, Teraslar, Dış Cepheler, Baca Dipleri ve Saçaklar" }
@@ -1245,7 +1253,7 @@
                 title: "Mapei Aquaflex Roof",
                 shortDesc: "Ek yeri oluşturmayan, güneş ışınlarına ve göllenmeye dayanıklı tek bileşenli likit membran.",
                 fullDesc: "Fırça, rulo veya havasız sprey ile kolayca uygulanan, kürlendiğinde eksiz ve yüksek elastikiyete sahip kauçuksu bir tabaka oluşturan poliüretan esaslı su yalıtım malzemesidir. Açık teraslar, balkonlar ve metal çatılar için idealdir.",
-                image: "img/ürünler/aquaflex.jpg",
+                image: "img/urunler/aquaflex.jpg",
                 specs: [
                     { label: "Kopmada Uzama", value: "> %450 Yüksek Elastikiyet" },
                     { label: "Sıcaklık Dayanımı", value: "-30°C ile +90°C Arası" },
@@ -1261,13 +1269,13 @@
                 title: "ISOWEIR U96 Su Kesici",
                 shortDesc: "Temelden çatıya kadar tüm yüzeylerde fırça veya rulo ile uygulanan, eksiz ve esnek sıvı su yalıtım kaplaması.",
                 fullDesc: "Temelden çatıya kadar geniş bir kullanım alanına sahip, kullanıma hazır sıvı su yalıtım kaplamasıdır. Fırça, rulo veya püskürtme yöntemiyle kolayca uygulanır; kuruduğunda yüzeyde ek yeri olmayan, esnek ve su geçirimsiz bir koruma katmanı oluşturur.",
-                image: "img/ürünler/ısoweiru96.webp",
+                image: "img/urunler/ısoweiru96.webp",
                 specs: [
                     { label: "Ürün Tipi", value: "Kullanıma Hazır Sıvı Su Yalıtım Kaplaması" },
                     { label: "Uygulama Şekli", value: "Fırça, Rulo veya Püskürtme" },
                     { label: "Sarfiyat", value: "~ 1,0 - 1,5 kg/m² (2 Kat Uygulama)" },
                     { label: "Kuruma Süresi", value: "Katlar arası 4-6 saat / Tam kuruma 24 saat" },
-                    { label: "Ambalaj Seçenekleri", value: "K5 kg, 10 kg ve 20 kg Plastik Kova" },
+                    { label: "Ambalaj Seçenekleri", value: "5 kg, 10 kg ve 20 kg Plastik Kova" },
                     { label: "Uygulama Alanı", value: "Teras, Çatı, Islak Hacimler, Temel ve Dış Cepheler" }
                 ]
             },
@@ -1278,11 +1286,11 @@
                 title: "BTM Bitusmart High HP300",
                 shortDesc: "Şalumo gerektirmeden soğuk uygulamalı olarak yapıştırılan, kendinden yapışkanlı SBS katkılı su yalıtım membranı.",
                 fullDesc: "Yüksek kaliteli polimer (SBS) katkılı bitümden üretilen, kendinden yapışkanlı su yalıtım örtüsüdür. Şalumo alevi gerektirmeden koruyucu filmi sıyrılarak doğrudan yüzeye yapıştırılır; ısı yalıtım levhaları (EPS/XPS), ahşap çatılar ve yangın riski taşıyan alanlarda güvenli, hızlı ve tam sızdırmaz bir yalıtım sağlar.",
-                image: "img/ürünler/hp300.jpg",
+                image: "img/urunler/hp300.jpg",
                 specs: [
                     { label: "Uygulama Şekli", value: "Kendinden Yapışkanlı (Soğuk Uygulamalı / Şalumosuz)" },
                     { label: "Taşıyıcı Tipi", value: "Polyester Keçe / Cam Tülü Takviyeli" },
-                    { label: "Kalınlık Seçenekleri", value: " 2 mm / 3 mm" },
+                    { label: "Kalınlık Seçenekleri", value: "2 mm / 3 mm" },
                     { label: "Rulo Ebatları", value: "1 m x 10 m (10 m² / Rulo) veya 1 m x 15 m" },
                     { label: "Uygulama Alanı", value: "Isı Yalıtım Levhası Üzeri, Ahşap Çatı, Temel Perde ve Islak Hacimler" }
                 ]
@@ -1294,9 +1302,9 @@
                 title: "BTM Bitulast BTL 200",
                 shortDesc: "Temel, perde duvar ve ıslak hacimlerde fırça veya rulo ile uygulanan, kauçuk katkılı bitüm esaslı likit membran.",
                 fullDesc: "Tek bileşenli, su bazlı ve kauçuk katkılı elastomerik bitümlü likit su yalıtım membranıdır. Soğuk uygulamalı olarak fırça, rulo veya püskürtme tabancası ile kolayca sürülür; su buharlaşarak kuruduğunda yüzeyde ek yeri bulunmayan, esnek ve yüksek su geçirimsizliğe sahip dayanıklı bir yalıtım katmanı oluşturur.",
-                image: "img/ürünler/btl200.jpg",
+                image: "img/urunler/btl200.jpg",
                 specs: [
-                    { label: "Ürün Tipi", value: "Ürün Tipi" },
+                    { label: "Ürün Tipi", value: "Su Bazlı Elastomerik Bitüm Likit Membran" },
                     { label: "Uygulama Şekli", value: "Fırça, Rulo veya Püskürtme (Soğuk Uygulamalı)" },
                     { label: "Sarfiyat", value: "~ 1,5 - 2,0 kg/m² (2 Kat Uygulama)" },
                     { label: "Kuruma Süresi", value: "Dokunma ~ 2-3 saat / Tam kuruma 24 saat" },
@@ -1309,12 +1317,12 @@
                 category: "su",
                 categoryLabel: "Su Yalıtımı",
                 title: "QIS ACRI-MAX",
-                shortDesc: "Çatı, teras ve dış cephelerde fırça veya rulo ile uygulanan, UV dayanımlı elastomerik reçine esaslı yalıtım kaplaması",
+                shortDesc: "Çatı, teras ve dış cephelerde fırça veya rulo ile uygulanan, UV dayanımlı elastomerik reçine esaslı yalıtım kaplaması.",
                 fullDesc: "Elastomerik reçine esaslı, tek bileşenli ve kullanıma hazır sıvı su yalıtım kaplamasıdır. Fırça, rulo veya püskürtme yöntemiyle kolayca uygulanır; kuruduğunda güneş ışınlarına (UV) ve zorlu hava koşullarına dayanıklı, eksiz ve yüksek elastikiyete sahip su geçirimsiz bir katman oluşturur.",
-                image: "img/ürünler/ACRI-MAX.jpg",
+                image: "img/urunler/ACRI-MAX.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Elastomerik Reçine Esaslı Yalıtım Kaplaması" },
-                    { label: "Uygulama Şekli:", value: "Fırça, Rulo veya Püskürtme" },
+                    { label: "Uygulama Şekli", value: "Fırça, Rulo veya Püskürtme" },
                     { label: "Sarfiyat", value: "~ 1,0 - 1,5 kg/m² (2 Kat Uygulama)" },
                     { label: "Kuruma Süresi", value: "Katlar arası 4 - 6 saat / Tam kuruma 24 saat" },
                     { label: "Ambalaj Seçenekleri", value: "5 kg, 10 kg ve 20 kg Plastik Kova" },
@@ -1327,11 +1335,11 @@
                 categoryLabel: "Isı Yalıtımı",
                 title: "Yüksek Basma Dayanımlı XPS Isı Yalıtım Levhası",
                 shortDesc: "Subasman, ters teras çatı ve soğuk hava depoları için su emmeyen, yüksek yoğunluklu ısı yalıtım levhası.",
-                fullDesc: "Kapalı gözenekli homojen hücre yapısı sayesinde bünyesine kesinlikle su almayan XPS levhalar; temel perde korumasında, subasman kotlarında ve üzerinde yürünen teras çatılarda uzun ömürlü ısı yalıtımı sunar. Yüksek basma mukavemeti ile ağır yük altında dahi formunu korur",
-                image: "img/ürünler/xps.jpg",
+                fullDesc: "Kapalı gözenekli homojen hücre yapısı sayesinde bünyesine kesinlikle su almayan XPS levhalar; temel perde korumasında, subasman kotlarında ve üzerinde yürünen teras çatılarda uzun ömürlü ısı yalıtımı sunar. Yüksek basma mukavemeti ile ağır yük altında dahi formunu korur.",
+                image: "img/urunler/xps.jpg",
                 specs: [
-                    { label: "Isı İletkenlik (λ", value: "0,030 - 0,033 W/mK" },
-                    { label: "Basma Dayanımı:", value: "200 kPa - 300 kPa" },
+                    { label: "Isı İletkenlik (λ)", value: "0,030 - 0,033 W/mK" },
+                    { label: "Basma Dayanımı", value: "200 kPa - 300 kPa" },
                     { label: "Su Emme Oranı", value: "%0,5'ten az (Hacimce)" },
                     { label: "Plaka Ölçüsü", value: "60 cm x 125 cm (Binili / Düz)" },
                     { label: "Kalınlık Seçenekleri", value: "3 cm, 4 cm, 5 cm, 6 cm, 8 cm, 10 cm" },
@@ -1345,10 +1353,10 @@
                 title: "Polywap İZK 7000 Brüt Beton Astarı",
                 shortDesc: "Parlak ve pürüzsüz brüt beton yüzeylerde sıva ve harçların yapışma mukavemetini artıran polimer ve mineral esaslı aderans astarı.",
                 fullDesc: "Polimer ve özel mineral dolgularla formüle edilmiş, kullanıma hazır brüt beton astarıdır. Düşük emiciliğe sahip parlak ve pürüzsüz beton yüzeylerde pürüzlü bir tutunma tabakası oluşturarak alçı, çimento esaslı sıva ve seramik yapıştırıcılarının yüzeye yüksek mukavemetle yapışmasını sağlar.",
-                image: "img/ürünler/poly.jpg",
+                image: "img/urunler/poly.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Polimer ve Özel Mineral Esaslı Brüt Beton Astarı" },
-                    { label: "Uygulama Şekli:", value: "Fırça veya Rulo " },
+                    { label: "Uygulama Şekli", value: "Fırça veya Rulo" },
                     { label: "Sarfiyat", value: "~ 0,15 - 0,25 kg/m² (Yüzey emiciliğine bağlı)" },
                     { label: "Kuruma Süresi", value: "Sıva uygulaması öncesi ~ 2 - 4 saat" },
                     { label: "Ambalaj Seçenekleri", value: "12 kg Plastik Kova" },
@@ -1358,15 +1366,15 @@
             {
                 id: 11,
                 category: "yapi",
-                categoryLabel: "Yapı Kimyasalları",
+                categoryLabel: "Yapı Kimyasalları & Astarlar",
                 title: "Fixa Fayans ve Seramik Yapıştırma Harcı (C1T)",
                 shortDesc: "İç ve dış mekanlarda fayans ve seramik kaplamaların güvenli şekilde yapıştırılmasını sağlayan kayma özelliği azaltılmış çimento esaslı harç.",
                 fullDesc: "Çimento esaslı, kayma özelliği azaltılmış (T) ve standart aderansa sahip (C1) fayans ve seramik yapıştırma harcıdır. Kolay taraklanabilen kıvamı sayesinde dikey yüzeylerde seramik kaymasını minimuma indirir; iç ve dış mekan zemin ile duvar uygulamalarında sağlam tutunma sağlar.",
-                image: "img/ürünler/fixa.jpg",
+                image: "img/urunler/fixa.jpg",
                 specs: [
                     { label: "Standart / Sınıf", value: "TS EN 12004 - C1T (Çimento Esaslı, Kayma Özelliği Azaltılmış)" },
-                    { label: "Ürün Kodu:", value: "10125" },
-                    { label: "Ambalaj:", value: "25 kg Kraft Torba" },
+                    { label: "Ürün Kodu", value: "10125" },
+                    { label: "Ambalaj", value: "25 kg Kraft Torba" },
                     { label: "Uygulama Şekli", value: "Dişli Mala ile Taraklama" },
                     { label: "Uygulama Alanı", value: "İç ve Dış Mekan Seramik, Fayans ve Benzeri Kaplamalar" }
                 ]
@@ -1375,17 +1383,17 @@
                 id: 12,
                 category: "su",
                 categoryLabel: "Su Yalıtımı",
-                title: "weber.dry SS-10 Tam Elastik Su Yalıtım Harc",
+                title: "weber.dry SS-10 Tam Elastik Su Yalıtım Harcı",
                 shortDesc: "Yüzme havuzları, su depoları, teras ve ıslak hacimlerde fırça veya mala ile uygulanan, çift bileşenli tam elastik su yalıtım harcı.",
                 fullDesc: "Çimento ve akrilik polimer dispersiyon esaslı, çift bileşenli ve tam elastik su yalıtım harcıdır. Yüksek çatlak köprüleme kabiliyeti ve su basıncına dayanımı sayesinde yüzme havuzları, içme suyu depoları, teraslar ve ıslak hacimlerde güvenle kullanılır; eksiz ve kalıcı bir su geçirimsizlik tabakası oluşturur.",
-                image: "img/ürünler/weber.jpg",
+                image: "img/urunler/weber.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Çift Bileşenli, Çimento Esaslı Tam Elastik Su Yalıtım Harcı" },
-                    { label: "Standart / Sınıf:", value: "TS EN 14891 (CM O2P) & TS EN 1504-2" },
-                    { label: "Sarfiyat", value: "~ 2,5 - 3,5 kg/m² (2 Kat Uygulama" },
+                    { label: "Standart / Sınıf", value: "TS EN 14891 (CM O2P) & TS EN 1504-2" },
+                    { label: "Sarfiyat", value: "~ 2,5 - 3,5 kg/m² (2 Kat Uygulama)" },
                     { label: "Uygulama Şekli", value: "Fırça, Rulo veya Mala (En az 2 kat)" },
-                    { label: "Ambalaj Seçenekleri", value: "30 kg Set (20 kg Torba + 10 kg Bidon" },
-                    { label: "Uygulama Alanı", value: "30 kg Set (20 kg Torba + 10 kg Bidon" }
+                    { label: "Ambalaj Seçenekleri", value: "30 kg Set (20 kg Torba + 10 kg Bidon)" },
+                    { label: "Uygulama Alanı", value: "Havuz, Su Deposu, Teras, Balkon ve Islak Hacimler" }
                 ]
             },
             {
@@ -1395,10 +1403,10 @@
                 title: "Grosskleber G4002 Isı Yalıtım Levha Yapıştırıcısı",
                 shortDesc: "Dış cephe mantolama sistemlerinde EPS, XPS ve taşyünü ısı yalıtım levhalarının yüzeye yüksek mukavemetle yapıştırılmasını sağlayan çimento esaslı harç.",
                 fullDesc: "Çimento esaslı, polimer takviyeli, yüksek yapışma gücüne ve esnekliğe sahip ısı yalıtım levha yapıştırma harcıdır. Dış cephe mantolama uygulamalarında EPS, XPS ve taşyünü levhaların beton, tuğla ve sıvalı yüzeylere sarkma yapmadan güvenle yapıştırılmasını sağlar.",
-                image: "img/ürünler/gross402.jpg",
+                image: "img/urunler/gross402.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Çimento Esaslı Isı Yalıtım Levha Yapıştırıcısı" },
-                    { label: "Uygulama Şekli:", value: "Çerçeve ve Öbekleme (Nokta) veya Taraklama Yöntemi" },
+                    { label: "Uygulama Şekli", value: "Çerçeve ve Öbekleme (Nokta) veya Taraklama Yöntemi" },
                     { label: "Standart / Sınıf", value: "TS EN 13499 / ETAG 004 Uyumlu" },
                     { label: "Sarfiyat", value: "~ 4,0 - 5,0 kg/m² (Yüzey düzgünlüğüne bağlı)" },
                     { label: "Ambalaj Seçenekleri", value: "25 kg Kraft Torba" },
@@ -1412,10 +1420,10 @@
                 title: "Grosskleber G4003 Isı Yalıtım Levha Sıvası",
                 shortDesc: "Dış cephe mantolama sistemlerinde EPS, XPS ve taşyünü levhaların üzerinin donatı filesi ile sıvanmasını sağlayan elyaf takviyeli yüzey sıvası.",
                 fullDesc: "Çimento esaslı, polimer ve özel elyaf katkılı, yüksek esnekliğe ve çatlama direncine sahip ısı yalıtım levha sıvasıdır. Dış cephe mantolama uygulamalarında EPS, XPS ve taşyünü levhaların üzerine donatı filesi ile birlikte uygulanarak darbelere ve zorlu hava koşullarına dayanıklı sağlam bir yüzey oluşturur.",
-                image: "img/ürünler/gross4003.jpg",
+                image: "img/urunler/gross4003.jpg",
                 specs: [
-                    { label: "Ürün Tipi", value: "Çimento esaslı, polimer ve özel elyaf katkılı, yüksek esnekliğe ve çatlama direncine sahip ısı yalıtım levha sıvasıdır. Dış cephe mantolama uygulamalarında EPS, XPS ve taşyünü levhaların üzerine donatı filesi ile birlikte uygulanarak darbelere ve zorlu hava koşullarına dayanıklı sağlam bir yüzey oluşturur." },
-                    { label: "Standart / Sınıf:", value: "TS 13566 / ETAG 004 Uyumlu" },
+                    { label: "Ürün Tipi", value: "Elyaf Takviyeli Çimento Esaslı Mantolama Sıvası" },
+                    { label: "Standart / Sınıf", value: "TS 13566 / ETAG 004 Uyumlu" },
                     { label: "Uygulama Şekli", value: "Çelik Mala ve Donatı Filesi ile (2 Kat Uygulama)" },
                     { label: "Sarfiyat", value: "~ 4,0 - 5,0 kg/m² (Toplam 3-4 mm kalınlık için)" },
                     { label: "Ambalaj Seçenekleri", value: "25 kg Kraft Torba" },
@@ -1429,12 +1437,12 @@
                 title: "Aragonit Lastexin 2K Tam Elastik Su Yalıtım Harcı",
                 shortDesc: "Temel, perde duvar, teras, havuz ve ıslak hacimlerde fırça veya mala ile uygulanan, çift bileşenli tam elastik su yalıtım harcı.",
                 fullDesc: "Çimento ve akrilik polimer dispersiyon esaslı, çift bileşenli, tam elastik su yalıtım harcıdır. Yüksek çatlak köprüleme özelliği ve pozitif/negatif su basıncına dayanımı sayesinde ıslak hacimlerden yüzme havuzlarına, temellerden teraslara kadar geniş bir alanda eksiz ve kesin su geçirimsizlik sağlar.",
-                image: "img/ürünler/aragonit2k.jpg",
+                image: "img/urunler/aragonit2k.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Çift Bileşenli, Çimento Esaslı Tam Elastik Su Yalıtım Harcı" },
-                    { label: "Standart / Sınıf:", value: "TS EN 14891 Uyumlu" },
+                    { label: "Standart / Sınıf", value: "TS EN 14891 Uyumlu" },
                     { label: "Uygulama Şekli", value: "Fırça, Rulo veya Mala (En az 2 kat)" },
-                    { label: "Sarfiyat", value:  "~ 2,5 - 3,5 kg/m² (2 Kat Uygulama)" },
+                    { label: "Sarfiyat", value: "~ 2,5 - 3,5 kg/m² (2 Kat Uygulama)" },
                     { label: "Ambalaj Seçenekleri", value: "30 kg Set (20 kg Torba + 10 kg Bidon)" },
                     { label: "Uygulama Alanı", value: "Banyo, Balkon, Teras, Yüzme Havuzu, Su Deposu ve Temel Perdeler" }
                 ]
@@ -1442,14 +1450,14 @@
             {
                 id: 16,
                 category: "yapi",
-                categoryLabel: "Yapı Kimyasalları",
+                categoryLabel: "Yapı Kimyasalları & Astarlar",
                 title: "Aragonit YT 404 Lifli Yapısal Tamir Harcı",
                 shortDesc: "Betonarme yapı elemanlarının onarımı ve güçlendirilmesinde kullanılan, yüksek mukavemetli lif takviyeli yapısal tamir harcı.",
                 fullDesc: "Çimento esaslı, polimer modifiye ve özel lif (fiber) takviyeli, yüksek mekanik dayanıma sahip yapısal tamir harcıdır. Büzülme (rötre) yapmayan formülü sayesinde kolon, kiriş ve perde betonlardaki derin boşlukların doldurulmasında, yüzey onarımlarında ve güçlendirme uygulamalarında üstün tutunma sağlar.",
-                image: "img/ürünler/yt404.jpg",
+                image: "img/urunler/yt404.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Çimento Esaslı, Lif Takviyeli Yapısal Tamir Harcı" },
-                    { label: "Standart / Sınıf:", value: "TS EN 1504-3 (R3 / R4 Sınıfı)" },
+                    { label: "Standart / Sınıf", value: "TS EN 1504-3 (R3 / R4 Sınıfı)" },
                     { label: "Uygulama Kalınlığı", value: "Tek katta 10 mm - 40 mm arası" },
                     { label: "Sarfiyat", value: "~ 1,8 - 2,0 kg/m² (1 mm kalınlık için)" },
                     { label: "Ambalaj Seçenekleri", value: "25 kg Kraft Torba" },
@@ -1463,10 +1471,10 @@
                 title: "İzocam Camyünü Çatı Şiltesi",
                 shortDesc: "Kullanılmayan çatı araları ve mertek aralarında yüksek ısı ve ses yalıtımı sağlayan, A1 sınıfı yanmaz camyünü şilte.",
                 fullDesc: "İnorganik hammaddelerin yüksek sıcaklıklarda ergitilerek elyaf haline getirilmesiyle üretilen camyünü çatı şiltesidir. Hafif ve esnek yapısı sayesinde çatı konstrüksiyonuna boşluk bırakmadan tam uyum sağlar; yazın aşırı ısınmayı, kışın ısı kayıplarını önlerken üstün akustik konfor ve A1 sınıfı yangın güvenliği sunar.",
-                image: "img/ürünler/izocamsari.jpg",
+                image: "img/urunler/izocamsari.jpg",
                 specs: [
-                    { label: "Isı İletkenlik (λ", value: "0,040 - 0,044 W/mK" },
-                    { label: "Yangın Tepki Sınıfı:", value: "A1 (Hiç Yanmaz - Kaplamasız)" },
+                    { label: "Isı İletkenlik (λ)", value: "0,040 - 0,044 W/mK" },
+                    { label: "Yangın Tepki Sınıfı", value: "A1 (Hiç Yanmaz - Kaplamasız)" },
                     { label: "Sertifika / Standart", value: "TS EN 13162 & EUCEB Belgeli" },
                     { label: "Kalınlık Seçenekleri", value: "5 cm, 8 cm, 10 cm, 12 cm, 15 cm" },
                     { label: "Rulo Ölçüleri", value: "120 cm x 1000 cm (12 m² / Rulo)" },
@@ -1478,12 +1486,12 @@
                 category: "su",
                 categoryLabel: "Su Yalıtımı",
                 title: "BTM BTR 100 Bitüm Emülsiyon Astar",
-                shortDesc: "Bitümlü membran ve likit yalıtım uygulamaları öncesinde yüzeyi hazırlayan, su bazlı bitüm emülsiyon astar",
+                shortDesc: "Bitümlü membran ve likit yalıtım uygulamaları öncesinde yüzeyi hazırlayan, su bazlı bitüm emülsiyon astar.",
                 fullDesc: "Su bazlı, soğuk uygulamalı bitüm emülsiyon astardır. Bitümlü su yalıtım membranları ve likit membran uygulamaları öncesinde beton yüzeydeki tozları bağlar, gözenekleri doldurur ve yalıtım katmanının yüzeye maksimum mukavemetle yapışmasını sağlar.",
-                image: "img/ürünler/btr100.jpg",
+                image: "img/urunler/btr100.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Su Bazlı Bitüm Emülsiyon Astar" },
-                    { label: "Uygulama Şekli:", value: "Fırça, Rulo veya Püskürtme (Soğuk Uygulamalı)" },
+                    { label: "Uygulama Şekli", value: "Fırça, Rulo veya Püskürtme (Soğuk Uygulamalı)" },
                     { label: "Sarfiyat", value: "0,400 kg/m² (Yüzey emiciliğine bağlı)" },
                     { label: "Kuruma Süresi", value: "~ 4 - 5 saat (Hava koşullarına bağlı)" },
                     { label: "Ambalaj Seçenekleri", value: "15 kg Plastik Kova" },
@@ -1497,7 +1505,7 @@
                 title: "BTM Bitüself Kendinden Yapışkanlı Su Yalıtım Bandı (Kiremit)",
                 shortDesc: "Çatı dereleri, baca dipleri, parapet ve ek yerlerinde ısıtmaya gerek kalmadan pratik sızdırmazlık sağlayan kendinden yapışkanlı bitümlü bant.",
                 fullDesc: "Üst yüzeyi UV ışınlarına ve dış hava koşullarına dayanıklı kiremit rengi metalik folyo ile kaplı, alt yüzeyi ise yüksek yapışma gücüne sahip elastomerik bitümlü su yalıtım bandıdır. Şalumo veya ısıtıcı gerektirmeden soğuk uygulamalı olarak yapıştırılır; çatı birleşim detaylarında ve onarım işlerinde hızlı, eksiz ve uzun ömürlü sızdırmazlık sağlar.",
-                image: "img/ürünler/bitübantk.jpg",
+                image: "img/urunler/bitübantk.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Kendinden Yapışkanlı Bitümlü Su Yalıtım Bandı (Soğuk Uygulamalı)" },
                     { label: "Üst Yüzey Kaplaması", value: "UV Dayanımlı Kiremit (Terracotta) Metalik Folyo" },
@@ -1510,26 +1518,26 @@
                 id: 20,
                 category: "su",
                 categoryLabel: "Su Yalıtımı",
-                title: "BTM Bitüself Star Alüminyum Folyolu Yalıtım Band",
+                title: "BTM Bitüself Star Alüminyum Folyolu Yalıtım Bandı",
                 shortDesc: "Çatı, baca, oluk, pencere kenarları ve araç kasalarında ısıtmaya gerek kalmadan pratik sızdırmazlık sağlayan alüminyum folyolu yalıtım bandı.",
                 fullDesc: "Üst yüzeyi UV ışınlarına dayanıklı alüminyum folyo ile güçlendirilmiş, alt yüzeyi yüksek yapışma gücüne sahip çok amaçlı kendinden yapışkanlı su yalıtım bandıdır. Şalumo veya ısıtıcı gerektirmeden soğuk uygulamalı olarak yapıştırılır; zaman ve işçilik tasarrufu sağlarken çatlak ve birleşim yerlerinde uzun ömürlü koruma sunar.",
-                image: "img/ürünler/bitübant.jpg",
+                image: "img/urunler/bitübant.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Çok Amaçlı, Kendinden Yapışkanlı Su Yalıtım Bandı (Soğuk Uygulamalı)" },
                     { label: "Üst Yüzey Kaplaması", value: "UV Dayanımlı Alüminyum Folyo" },
                     { label: "Rulo Uzunluğu", value: "10 metre" },
                     { label: "En Seçenekleri", value: "10 cm, 15 cm, 20 cm, 30 cm, 60 cm" },
-                    { label: "Uygulama Alanı", value: "Çatı, Baca, Oluk, Dere, Duvar Dipleri, Pencere/Kapı Kenarları, Konteyner ve Karavan/Tekne Onarımları" }
+                    { label: "Uygulama Alanı", value: "Çatı, Baca, Oluk, Dere, Duvar Dipleri, Pencere/Kapı Kenarları, Konteyner ve Karavan Onarımları" }
                 ]
             },
-             {
+            {
                 id: 21,
                 category: "su",
                 categoryLabel: "Su Yalıtımı",
                 title: "Mapei Lamposilex Hızlı Priz Alan Su Tıkama Harcı",
                 shortDesc: "Aktif ve basınçlı su sızıntılarını saniyeler içinde durduran, ultra hızlı priz alan hidrolik bağlayıcılı tıkaç harcı.",
-                fullDesc: "Aktif ve basınçlı su sızıntılarını saniyeler içinde durduran, ultra hızlı priz alan hidrolik bağlayıcılı tıkaç harcı.",
-                image: "img/ürünler/lamposilex.jpg",
+                fullDesc: "Aktif ve basınçlı su sızıntılarını saniyeler içinde durduran, ultra hızlı priz alan hidrolik bağlayıcılı tıkaç harcıdır. Su altında dahi priz alarak su basıncına karşı kalıcı tıkaç oluşturur.",
+                image: "img/urunler/lamposilex.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Ultra Hızlı Priz Alan Hidrolik Bağlayıcı (Klorür İçermez)" },
                     { label: "Priz Alma Süresi", value: "~ 1,5 dakika (20°C'de)" },
@@ -1538,14 +1546,14 @@
                     { label: "Uygulama Alanı", value: "Bodrum, Perde Duvar, Tünel, Asansör Çukuru, Su Deposu ve Aktif Su Sızıntısı Olan Çatlaklar" }
                 ]
             },
-             {
+            {
                 id: 22,
                 category: "yapi",
-                categoryLabel: "Yapı Kimyasalları / Köpük & Mastikler",
+                categoryLabel: "Yapı Kimyasalları & Astarlar",
                 title: "Soma Fix S811 Çok Amaçlı Poliüretan Köpük",
                 shortDesc: "Kapı ve pencere kasalarının montajında, boşluk ve çatlakların doldurulmasında kullanılan yüksek verimli poliüretan köpük.",
                 fullDesc: "Hava nemi ile kürleşen, tek bileşenli ve yüksek genleşme kapasitesine sahip çok amaçlı poliüretan montaj köpüğüdür. Kendi uygulama pipeti sayesinde tabanca gerektirmeden pratik şekilde uygulanır; mükemmel ısı ve ses izolasyonu sağlarken ahşap, beton, tuğla, metal ve PVC yüzeylere güçlü bir şekilde yapışır.",
-                image: "img/ürünler/somafix.jpg",
+                image: "img/urunler/somafix.jpg",
                 specs: [
                     { label: "Ürün Tipi", value: "Tek Bileşenli, Pipetli Poliüretan Montaj Köpüğü" },
                     { label: "Ürün Kodu", value: "S811" },
@@ -1555,31 +1563,31 @@
                     { label: "Uygulama Alanı", value: "Kapı ve Pencere Kasası Montajı, Tesisat Boru Boşlukları, Çatı ve Duvar İzolasyon Boşlukları" }
                 ]
             },
-             {
+            {
                 id: 23,
                 category: "yapi",
-                categoryLabel: "Yapı Kimyasalları / Köpük & Mastikler",
+                categoryLabel: "Yapı Kimyasalları & Astarlar",
                 title: "Selsil B1 Yangına Dayanıklı Poliüretan Köpük",
                 shortDesc: "Yangına karşı 4 saate kadar dayanım sağlayan, duman ve gaz geçişini engelleyen B1 sınıfı kendiliğinden sönen montaj köpüğü.",
                 fullDesc: "Yangın güvenliği gerektiren yapı elemanlarının montajı ve boşluklarının doldurulması için geliştirilmiş, tek bileşenli, B1 sınıfı yangına dayanıklı poliüretan köpüktür. Yangına karşı 4 saate kadar direnç gösterir; duman ve zehirli gaz geçişine karşı mükemmel yalıtım sağlarken alev kaynağı uzaklaştığında kendiliğinden sönme özelliğine sahiptir.",
-                image: "img/ürünler/polkopuk.png",
+                image: "img/urunler/polkopuk.png",
                 specs: [
                     { label: "Ürün Tipi", value: "B1 Sınıfı Yangına Dayanıklı Poliüretan Köpük (Tabancalı)" },
                     { label: "Yangın Dayanımı", value: "4 Saate Kadar (DIN 4102-1 B1 Sınıfı)" },
                     { label: "Sızdırmazlık", value: "Duman ve Gaza Karşı Yüksek Yalıtım" },
                     { label: "Yanma Davranışı", value: "Kendiliğinden Sönme Özelliği" },
                     { label: "Uygulama Şekli", value: "Köpük Tabancası ile" },
-                    { label: "Uygulama Alanı", value: "Yangın Kapısı ve Pencere Kasası Montajı, Elektrik Tesisat Geçişleri, Bölme Duvar ve Tavan Birleşim Boşlukları" }
+                    { label: "Uygulama Alanı", value: "Yangın Kapısı ve Pencere Kasası Montajı, Elektrik Tesisat Geçişleri, Bölme Duvar Birleşim Boşlukları" }
                 ]
             },
-             {
+            {
                 id: 24,
                 category: "isi",
                 categoryLabel: "Isı Yalıtımı",
-                title: "Hafif yapısı, kolay uygulanabilirliği ve ekonomik maliyeti ile dış cephe mantolama ve ara bölme duvarlarda kullanılan ısı yalıtım levhası.",
+                title: "EPS Karbonlu / Beyaz Isı Yalıtım Levhası",
                 shortDesc: "Hafif yapısı, kolay uygulanabilirliği ve ekonomik maliyeti ile dış cephe mantolama ve ara bölme duvarlarda kullanılan ısı yalıtım levhası.",
                 fullDesc: "Polistiren taneciklerinin şişirilip kalıplanmasıyla üretilen, kapalı gözenekli yapıya sahip termoplastik ısı yalıtım levhasıdır. Hafif olması sayesinde bina cephesine ek yük bindirmez, kolay kesilip uygulanabilir ve ömrü boyunca ısı yalıtım performansını koruyarak yüksek enerji tasarrufu sağlar.",
-                image: "img/ürünler/eps.jpg",
+                image: "img/urunler/eps.jpg",
                 specs: [
                     { label: "Isı İletkenlik (λ)", value: "0,035 - 0,040 W/mK" },
                     { label: "Yangın Tepki Sınıfı", value: "E Sınıfı (Zor Alevlenici - TS EN 13501-1)" },
@@ -1589,24 +1597,23 @@
                     { label: "Uygulama Alanı", value: "Dış Cephe Mantolama, İç Cephe Yalıtımı, İki Duvar Arası ve Çatı Arası Yalıtım" }
                 ]
             },
-             {
+            {
                 id: 25,
                 category: "isi",
                 categoryLabel: "Isı Yalıtımı",
                 title: "Dış Cephe Taşyünü Mantolama Levhası",
                 shortDesc: "A1 sınıfı yanmaz, yüksek ısı ve ses yalıtımı sağlayan mineral yün dış cephe mantolama levhası.",
                 fullDesc: "Bazalt taşının yüksek sıcaklıklarda ergitilerek elyaf haline getirilmesiyle üretilen dış cephe taşyünü levhalar; mükemmel ısı yalıtımının yanı sıra üstün akustik konfor ve A1 sınıfı tam yangın güvenliği sunar. Nefes alan yapısı sayesinde binalarda nem ve küf oluşumunu engeller.",
-                image: "img/ürünler/tasyünü.jpg",
+                image: "img/urunler/tasyünü.jpg",
                 specs: [
                     { label: "Isı İletkenlik (λ)", value: "0,035 - 0,038 W/mK" },
                     { label: "Yangın Tepki Sınıfı", value: "A1 (Hiç Yanmaz)" },
-                    { label: "Yoğunluk", value: "120 - 150 kg/m" },
+                    { label: "Yoğunluk", value: "120 - 150 kg/m³" },
                     { label: "Plaka Ebatları", value: "60 cm x 120 cm" },
                     { label: "Kalınlık Seçenekleri", value: "3 cm, 4 cm, 5 cm, 8 cm, 10 cm" },
                     { label: "Uygulama Alanı", value: "Dış Cephe Mantolama, Giydirme Cephe ve Ara Bölme Duvarlar" }
                 ]
-            },
-             
+            }
         ];
 
         // 1. HERO SLIDER KONTROL MEKANİZMASI
@@ -1897,7 +1904,6 @@
         }
 
         // 6. UYGULAMALARIMIZ SAYFASI YÖNETİMİ
-        
         const applicationsData = [
             {
                 id: 1,
@@ -1905,8 +1911,7 @@
                 category: "temel",
                 categoryLabel: "Temel & Perde Su Yalıtımı",
                 images: [
-                    "img/uygulamalar/Cati_Detaylari_Giderler/cati1.jpeg",
-                    
+                    "img/uygulamalar/Cati_Detaylari_Giderler/cati1.jpeg"
                 ],
                 description: "Polimer bitümlü membran uygulaması ile zemin nemi ve yeraltı sularına karşı tam koruma, yapı ömrünü uzatan yalıtım çözümü."
             },
@@ -1924,12 +1929,9 @@
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/2.jpeg",
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/32.jpeg",
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/41.jpeg",
-                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/46.jpeg",
-
-                     
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/46.jpeg"
                 ],
-                description: "Polimer bitümlü membran uygulaması ile yağmur, kar ve birikinti sularına karşı tam sızdırmazlık sağlayan yalıtım çözümü"
-                
+                description: "Polimer bitümlü membran uygulaması ile yağmur, kar ve birikinti sularına karşı tam sızdırmazlık sağlayan yalıtım çözümü."
             },
             {
                 id: 3,
@@ -1938,8 +1940,7 @@
                 categoryLabel: "Temel & Perde Su Yalıtımı",
                 images: [
                     "img/uygulamalar/Cati_Detaylari_Giderler/38.jpeg",
-                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/45.jpeg",
-                   
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/45.jpeg"
                 ],
                 description: "Düşey toprak temaslı yüzeylere bitümlü membran uygulanarak nem, rutubet ve yeraltı suyu sızıntılarına karşı koruma sağlayan yalıtım uygulaması."
             },
@@ -1950,19 +1951,18 @@
                 categoryLabel: "Isı Yalıtımı",
                 images: [
                     "img/uygulamalar/Cati_Detaylari_Giderler/8.jpeg",
-                      "img/uygulamalar/Cati_Detaylari_Giderler/Genel_Cati_Uygulamalari/67.jpeg"
+                    "img/uygulamalar/Cati_Detaylari_Giderler/Genel_Cati_Uygulamalari/67.jpeg"
                 ],
                 description: "Zemin ve kaide yüzeylerinde XPS yalıtım levhaları ile ısı kayıplarını ve nem geçişini önlemeye yönelik uygulama."
             },
-             {
+            {
                 id: 5,
                 title: "Çatı ve Baca Çıkışı Su Yalıtımı",
                 category: "cati",
                 categoryLabel: "Çatı & Teras İzolasyon",
                 images: [
                     "img/uygulamalar/Cati_Detaylari_Giderler/11,.jpeg",
-                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/33.jpeg",
-                    
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/33.jpeg"
                 ],
                 description: "Bitümlü membran uygulaması ve baca/havalandırma borusu birleşim noktalarında sızdırmazlık detayı ile su geçişine karşı tam koruma."
             },
@@ -1976,11 +1976,9 @@
                     "img/uygulamalar/Cati_Detaylari_Giderler/a.jpeg",
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/1.jpeg",
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/14.jpeg",
-                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/c.jpeg",
-                    
-                    
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/c.jpeg"
                 ],
-                description: "Teras alanı, parapet duvarları ve kaide birleşimlerinde bitümlü membran ve arduvazlı kaplama ile yağmur ve birikinti suyuna karşı tam sızdırmazlık"
+                description: "Teras alanı, parapet duvarları ve kaide birleşimlerinde bitümlü membran ve arduvazlı kaplama ile yağmur ve birikinti suyuna karşı tam sızdırmazlık."
             },
             {
                 id: 7,
@@ -1989,12 +1987,10 @@
                 categoryLabel: "Çatı & Teras İzolasyon",
                 images: [
                     "img/uygulamalar/Cati_Detaylari_Giderler/w.jpeg",
-                     "img/uygulamalar/Cati_Detaylari_Giderler/s.jpeg",
-                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/67.jpeg",
-                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/68.jpeg",
-                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/69.jpeg",
-
-                    
+                    "img/uygulamalar/Cati_Detaylari_Giderler/s.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/67.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/68.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/69.jpeg"
                 ],
                 description: "Çatı ve teras yüzeylerinde PVC/TPO membran ek yerlerinin sıcak hava kaynak robotu ile birleştirilmesiyle kesintisiz ve dayanıklı su sızdırmazlığı."
             },
@@ -2007,9 +2003,8 @@
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/3.jpeg",
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/4.jpeg",
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/13.jpeg",
-                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/20.jpeg",
-                      "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/23.jpeg"
-
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/20.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/23.jpeg"
                 ],
                 description: "Teras ve çatı yüzeylerinde XPS levhalar ile ısı kayıplarını azaltan, enerji tasarrufu ve yalıtım katmanı koruması sağlayan uygulama."
             },
@@ -2024,11 +2019,7 @@
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/60.jpeg",
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/61.jpeg",
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/62.jpeg",
-                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/65.jpeg",
-
-
-
-                   
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/65.jpeg"
                 ],
                 description: "Geniş çatı ve teras yüzeylerinde arduvaz kaplı bitümlü membran ile UV dayanımlı ve tam sızdırmaz su yalıtımı uygulaması."
             },
@@ -2039,31 +2030,30 @@
                 categoryLabel: "Temel & Perde Su Yalıtımı",
                 images: [
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/36.jpeg",
-                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/58.jpeg",
-                      "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/59.jpeg"
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/58.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/59.jpeg"
                 ],
                 description: "Temel ve asansör kuyusu yüzeylerinde bitümlü membran bohçalama uygulaması ile yeraltı suyu ve nem sızıntılarına karşı tam koruma."
             },
             {
                 id: 11,
-                title: "Kolon Ayağı ve Kaide Su Yalıtım",
+                title: "Kolon Ayağı ve Kaide Su Yalıtımı",
                 category: "temel",
                 categoryLabel: "Temel & Perde Su Yalıtımı",
                 images: [
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/img43.jpeg"
                 ],
-                description: "Çelik kolon kaidesi ve birleşim noktalarında bitümlü membran bohçalama detayı ile su sızıntılarına karşı sızdırmazlık uygulaması"
+                description: "Çelik kolon kaidesi ve birleşim noktalarında bitümlü membran bohçalama detayı ile su sızıntılarına karşı sızdırmazlık uygulaması."
             },
             {                                                                                      
                 id: 12,
                 title: "Perde Duvar Isı Yalıtımı Uygulaması",
                 category: "isi",
-                categoryLabel: "Isı & Su Yalıtımı",
+                categoryLabel: "Isı Yalıtımı",
                 images: [
-                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/44.jpeg",
-                    
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/44.jpeg"
                 ],
-                description: "u yalıtımı uygulanmış perde duvar yüzeylerine ısı yalıtım levhalarının montajı ile ısı kayıplarını ve nem geçişini önleyen uygulama."
+                description: "Su yalıtımı uygulanmış perde duvar yüzeylerine ısı yalıtım levhalarının montajı ile ısı kayıplarını ve nem geçişini önleyen uygulama."
             },
             {
                 id: 13,
@@ -2078,11 +2068,10 @@
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/51.jpeg",
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/52.jpeg",
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/54.jpeg",
-                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/64.jpeg",
+                    "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/64.jpeg"
                 ],
                 description: "Temel ve perde duvar yalıtımını toprak basıncı ve yeraltı nemine karşı koruyan drenaj levhası uygulaması."
             },
-            
             {
                 id: 15,
                 title: "Kubbe ve Etek Birleşimi Su Yalıtımı",
@@ -2094,7 +2083,6 @@
                     "img/uygulamalar/Cati_Detaylari_Giderler/Kubbe_Izolasyonu/19.jpeg",
                     "img/uygulamalar/Cati_Detaylari_Giderler/Kubbe_Izolasyonu/21.jpeg",
                     "img/uygulamalar/Cati_Detaylari_Giderler/Kubbe_Izolasyonu/34.jpeg"
-
                 ],
                 description: "Kubbe kaplamaları ve çatı membranı birleşim hatlarında yapılan sızdırmazlık ve ek yeri yalıtım uygulaması."
             },
@@ -2102,14 +2090,12 @@
                 id: 16,
                 title: "Çatı ve Duvar Birleşimi Su Yalıtımı",
                 category: "cati",
-                categoryLabel: "Çatı & Teras İzolasyonÇatı & Teras İzolasyon",
+                categoryLabel: "Çatı & Teras İzolasyon",
                 images: [
                     "img/uygulamalar/Membran_Teras_ve_Su_Izolasyonu/56.jpeg" 
                 ],
                 description: "Metal çatı panelleri ile duvar birleşim hatlarında arduvazlı membran ve profil detayı ile yağmur suyu sızıntılarına karşı tam sızdırmazlık."
-            },
-            
-
+            }
         ];
 
         let currentAppGallery = [];
@@ -2257,9 +2243,6 @@
                     </div>
                 `;
             }).join("");
-        
-
-       
         }
 
         function showApplicationsView(e) {
